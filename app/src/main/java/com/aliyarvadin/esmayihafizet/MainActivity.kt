@@ -17,6 +17,9 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -43,7 +46,7 @@ class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState)
   window.statusBarColor=android.graphics.Color.rgb(17,17,15)
   window.navigationBarColor=android.graphics.Color.rgb(17,17,15)
-  setContent{BirIlimApp()}
+  setContent{Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)){BirIlimApp()}}
  }
 }
 data class Lesson(val title:String,val text:String,val source:String)
