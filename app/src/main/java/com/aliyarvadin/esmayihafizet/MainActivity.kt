@@ -47,13 +47,13 @@ data class Course(val icon:String,val title:String,val subtitle:String,val lesso
 data class Question(val topic:String,val text:String,val options:List<String>,val answer:Int,val note:String,val source:String)
 private fun l(t:String,b:String,s:String="Kur’an-ı Kerim ve temel İslami ilimler kaynakları")=Lesson(t,b,s)
 private val courses=listOf(
- Course("📖","Kur’an-ı Kerim","Sureler, ayetler ve Kur’an ilimleri",listOf(
+ Course("▤","Kur’an-ı Kerim","Sureler, ayetler ve Kur’an ilimleri",listOf(
   l("Kur’an’a giriş","Kur’an-ı Kerim, İslam inancına göre Allah’ın Cebrâil aracılığıyla Hz. Muhammed’e vahyettiği son ilahî kitaptır. 114 sureden oluşur; Müslümanlar onu okur, anlamaya çalışır ve hayatlarına rehber edinir.","Bakara 2:2; İsrâ 17:9"),
   l("Fâtiha Suresi","Fâtiha; hamd, kulluk, yardım dileme ve doğru yola hidayet isteme temalarını taşır. Namazda okunan temel suredir. Ayetleri anlamıyla birlikte öğrenmek, kulluk bilincini güçlendirir.","Fâtiha 1:1-7"),
   l("Bakara Suresi","Bakara suresi iman, ibadet, ahlak, aile ve toplum hayatına dair hükümler içerir. İlk ayetleri Kur’an’ın takva sahipleri için hidayet rehberi olduğunu bildirir.","Bakara 2:1-5"),
   l("Kur’an’ı anlama yöntemi","Ayetleri anlamada bağlam, sure bütünlüğü, nüzul ortamı, Arapça dil özellikleri ve güvenilir tefsirler önemlidir. Ayetler bağlamından koparılarak hüküm çıkarılmamalıdır.","Usûlü’t-tefsir")
  )),
- Course("📜","Hadis ve Sünnet","Hadisler, açıklamalar ve hadis ilimleri",listOf(
+ Course("▥","Hadis ve Sünnet","Hadisler, açıklamalar ve hadis ilimleri",listOf(
   l("Hadis ve sünnet nedir?","Hadis, Hz. Peygamber’e nispet edilen söz, fiil, takrir ve özelliklerdir. Sünnet onun dinî rehberliğini ve örnek yaşayışını ifade eder. Rivayetler sened ve metin yönünden incelenir.","Hadis usulü"),
   l("Niyet hadisi","“Ameller niyetlere göredir.” Bu hadis, ibadet ve davranışların değerinde niyetin belirleyici olduğunu öğretir. İhlas, işi Allah rızası için yapmaya yönelmektir.","Buhârî, Bed’ü’l-vahy 1; Müslim, İmâre 155"),
   l("Merhamet ve kolaylık","Peygamberî öğretide insanlara kolaylaştırıcı ve merhametli davranmak teşvik edilir. Kolaylaştırmak, dinin açık hükümlerini yok saymak değil, doğruyu güzel üslupla anlatmaktır.","Buhârî, İlim 11; Müslim, Cihâd 6"),
@@ -64,7 +64,7 @@ private val courses=listOf(
   l("Râvî güvenilirliği","Râvîlerin doğruluğu, hafızası ve rivayet ehliyeti cerh ve ta‘dîl ilmiyle değerlendirilir. Bir hadisin sıhhati tek bir ölçüte indirgenmez.","Cerh ve ta‘dîl literatürü"),
   l("Hadisle amel ve bağlam","Bir rivayeti anlamada konu bütünlüğü, diğer rivayetler, Kur’an’la ilişkisi, sıhhat derecesi ve fıkıh yorumları birlikte ele alınır.","Hadis şerhleri ve fıkıh usulü")
  )),
- Course("✨","Esmaül Hüsna","Allah’ın güzel isimleri ve anlamları",listOf(
+ Course("✦","Esmaül Hüsna","Allah’ın güzel isimleri ve anlamları",listOf(
   l("Er-Rahmân","Rahmeti bütün varlıkları kuşatan anlamındadır. Bu ismi tanımak, Allah’ın rahmetinden ümit kesmemeyi ve insanlara, hayvanlara merhametle davranmayı hatırlatır.","Fâtiha 1:3; Haşr 59:22"),
   l("Er-Rahîm","Rahmeti sürekli ve özel şekilde tecelli eden anlamındadır. Besmele ve Fâtiha’da Rahmân ismiyle birlikte anılır.","Fâtiha 1:3"),
   l("El-Melik","Mülkün ve hükümranlığın gerçek sahibinin Allah olduğunu ifade eder. İnsana sahip olduğu imkânların emanet olduğunu hatırlatır.","Haşr 59:23"),
@@ -72,7 +72,7 @@ private val courses=listOf(
   l("Es-Selâm","Esenlik ve selamet kaynağı olan, eksiklikten uzak bulunan demektir. Müslüman selamı yayarak güven ve barışa katkı sunar.","Haşr 59:23"),
   l("El-Alîm ve El-Hakîm","El-Alîm her şeyi bilen; El-Hakîm ise hüküm ve işlerinde hikmet sahibi olan anlamındadır. Bu isimler Allah’ın ilim ve hikmetini hatırlatır.","Bakara 2:32; Haşr 59:24")
  )),
- Course("⚖️","Mezhepler ve Fıkıh","Hanefî, Şâfiî, Mâlikî, Hanbelî ve fıkıh",listOf(
+ Course("⚖","Mezhepler ve Fıkıh","Hanefî, Şâfiî, Mâlikî, Hanbelî ve fıkıh",listOf(
   l("Fıkıh nedir?","Fıkıh, amelî dinî hükümleri delillerinden anlama ilmidir. Kur’an, sünnet, icmâ ve kıyas gibi delillerin yorumlanmasını ve günlük hayata uygulanmasını inceler.","Klasik fıkıh usulü eserleri"),
   l("Hanefî mezhebi","İmam Ebû Hanîfe’nin ilmî birikimi etrafında oluşmuştur. Ebû Yûsuf ve Muhammed eş-Şeybânî gibi öğrencileri mezhebin sistemleşmesinde önemli rol oynamıştır.","Serahsî, el-Mebsût; Kâsânî, Bedâi‘"),
   l("Şâfiî mezhebi","İmam Muhammed b. İdrîs eş-Şâfiî’nin içtihat yöntemi etrafında gelişmiştir. İmam Şâfiî fıkıh usulünün sistemleşmesine önemli katkı sağlamıştır.","Şâfiî, el-Ümm; er-Risâle"),
@@ -86,34 +86,34 @@ private val courses=listOf(
   l("Oruçta mazeret hükümleri","Hastalık, yolculuk, gebelik ve benzeri mazeretlerin oruca etkisi şartlara göre değerlendirilir. Kaza, fidye ve ruhsat hükümleri kişisel duruma ve mezhebe göre öğrenilmelidir.","Dört mezhebin savm bahisleri"),
   l("Fetva ve soru sorma adabı","Fetva, dinî bir mesele hakkında ehil merciin açıklamasıdır. Soru sorarken olayın şartları eksiksiz anlatılmalı; farklı mezheplerin hükümleri birbirine karıştırılmamalıdır.","Fetva usulü ve ilmihal kaynakları")
  )),
- Course("🕌","İbadet Rehberi","Abdest, gusül, 32 farz, namaz ve ibadetlerin adım adım öğretimi",ibadetLessons()),
- Course("🌙","Peygamberler Tarihi","Kur’an’da adı geçen peygamberlerin hayatları ve kıssaları",peygamberHayatlari()),
- Course("🏛️","Siyer: Hz. Muhammed’in Hayatı","Mekke ve Medine dönemleri, hicret, mücadele ve örnek ahlak",siyerHayati()),
- Course("🤝","Sahabe Hayatları","Öncü sahabilerin biyografileri, hizmetleri ve tarihî rolleri",sahabeHayatlari()),
- Course("🤲","Günlük Dualar","Arapça metin, okunuş, meal ve kaynaklarıyla günlük dualar",gunlukDualar()),
- Course("📿","Günlük Virdler","Sabah-akşam zikirleri, tesbihat ve kaynaklı günlük virdler",gunlukVirdler()),
- Course("🌿","Ahlak ve Adap","Güzel ahlak, kul hakkı ve günlük hayat",listOf(
+ Course("۞","İbadet Rehberi","Abdest, gusül, 32 farz, namaz ve ibadetlerin adım adım öğretimi",ibadetLessons()),
+ Course("☾","Peygamberler Tarihi","Kur’an’da adı geçen peygamberlerin hayatları ve kıssaları",peygamberHayatlari()),
+ Course("⌂","Siyer: Hz. Muhammed’in Hayatı","Mekke ve Medine dönemleri, hicret, mücadele ve örnek ahlak",siyerHayati()),
+ Course("◇","Sahabe Hayatları","Öncü sahabilerin biyografileri, hizmetleri ve tarihî rolleri",sahabeHayatlari()),
+ Course("✧","Günlük Dualar","Arapça metin, okunuş, meal ve kaynaklarıyla günlük dualar",gunlukDualar()),
+ Course("◈","Günlük Virdler","Sabah-akşam zikirleri, tesbihat ve kaynaklı günlük virdler",gunlukVirdler()),
+ Course("❧","Ahlak ve Adap","Güzel ahlak, kul hakkı ve günlük hayat",listOf(
   l("Doğruluk","Doğruluk söz ve davranışta gerçeğe bağlı kalmaktır. Güvenilirlik, insanların haklarını korumayı ve emanete riayet etmeyi gerektirir.","Tevbe 9:119; Ahzâb 33:70"),
   l("Kul hakkı","Kul hakkı, başka insanların maddi veya manevi haklarını ihlal etmektir. Haksızlık yapan kişi tövbenin yanında mümkünse hakkı iade etmeli ve helallik istemelidir.","Nisâ 4:29; Müslim, Birr 58"),
   l("Gıybet ve iftira","Gıybet, kişinin arkasından hoşlanmayacağı bir özelliğini doğru olsa bile anmaktır. İftira ise gerçek olmayan bir şeyi isnat etmektir.","Hucurât 49:12"),
   l("Aile ve komşuluk","Aileye iyi davranmak, komşuya eziyet etmemek, ihtiyaç sahibini gözetmek ve güzel söz söylemek temel ahlak ilkelerindendir.","Nisâ 4:36")
  )),
- Course("🔤","Arapça ve Tecvid","Harfler, harekeler ve Kur’an okuma",listOf(
+ Course("Aa","Arapça ve Tecvid","Harfler, harekeler ve Kur’an okuma",listOf(
   l("Arapça harfleri","Kur’an Arapçasını öğrenmeye harflerin mahreç ve sıfatlarını tanıyarak başlanır. Harflerin kelime başı, ortası ve sonundaki yazılışları değişebilir.","Elifba ve tecvid kaynakları"),
   l("Hareke ve med","Fetha, kesra ve damme kısa sesleri; med işaretleri uzatmaları gösterir. Doğru okuma için sesli tekrar ve hoca düzeltmesi önemlidir.","Temel tecvid kaynakları"),
   l("Tecvid","Tecvid, Kur’an harflerini mahreç ve sıfatlarına uygun okumayı öğretir. Dinleme, taklit ve ehil bir hocadan düzeltme almak öğrenmeyi destekler.","İbnü’l-Cezerî, el-Mukaddime")
  )),
- Course("🕊️","İman ve Akaid","İman esasları ve temel kavramlar",listOf(
+ Course("◉","İman ve Akaid","İman esasları ve temel kavramlar",listOf(
   l("İmanın şartları","İman esasları Allah’a, meleklere, kitaplara, peygamberlere, ahiret gününe ve kadere iman başlıklarıyla öğretilir.","Müslim, Îmân 1"),
   l("Tevhid","Tevhid, Allah’ın bir ve eşsiz olduğuna inanmaktır. İhlâs suresi bu inancı özlü biçimde ifade eder.","İhlâs Suresi"),
   l("Ahiret inancı","Ahiret inancı ölümden sonra diriliş, hesap, mizan, cennet ve cehennem konularını kapsar. İnsana sorumluluk ve hesap bilinci kazandırır.","Zilzâl 99; Kâria 101")
  )),
- Course("🏡","Aile ve Günlük Hayat Fıkhı","Aile, alışveriş, helal ve haram",listOf(
+ Course("⌂","Aile ve Günlük Hayat Fıkhı","Aile, alışveriş, helal ve haram",listOf(
   l("Aile sorumluluğu","Aile hayatında karşılıklı haklar, merhamet, danışma ve sorumluluk esastır. Nikâh, mehir, nafaka ve boşanma hükümleri mezheplere göre uzmanlık gerektirir.","Nisâ 4:19; Rûm 30:21"),
   l("Alışveriş ahlakı","Alışverişte karşılıklı rıza, açık bilgi, ölçü ve tartıda doğruluk esastır. Aldatma ve haksız kazanç fıkıhta ayrıca incelenir.","Nisâ 4:29; Mutaffifîn 83:1-3"),
   l("Helal ve haram","Helal ve haram hükümleri güvenilir delillere dayanarak öğrenilmelidir. Şüpheli konularda acele hüküm vermek yerine uzman kaynaklara başvurulmalıdır.","Bakara 2:168; Buhârî, Îmân 39")
  )),
- Course("📚","İslam Medeniyeti","İlim, eğitim ve medeniyet tarihi",listOf(
+ Course("▣","İslam Medeniyeti","İlim, eğitim ve medeniyet tarihi",listOf(
   l("İlim geleneği","Camiler, medreseler, kütüphaneler ve ilim halkaları eğitim hayatının merkezleri olmuştur. Matematik, tıp, astronomi ve dil alanlarında önemli çalışmalar yapılmıştır.","İslam bilim tarihi araştırmaları"),
   l("Medreseler","Medreseler, İslam dünyasında ilimlerin düzenli biçimde öğretildiği kurumlardır. Eğitim programları dönem ve bölgeye göre farklılaşmıştır.","İslam eğitim tarihi"),
   l("İlim insanları","Hârizmî matematik, İbn Sînâ tıp ve felsefe, Bîrûnî astronomi ve coğrafya alanlarında etkili eserler vermiştir. İsimler tarihsel bağlamları içinde incelenmelidir.","Bilim tarihi kaynakları")
