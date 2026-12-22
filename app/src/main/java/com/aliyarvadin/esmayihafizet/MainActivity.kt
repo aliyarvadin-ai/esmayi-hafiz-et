@@ -350,7 +350,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
       if(activeText=="${item.title}. ${item.text}"){
        Text(voiceWarning,color=Muted,fontSize=11.sp,modifier=Modifier.padding(top=8.dp))
        Row(verticalAlignment=Alignment.CenterVertically){
-        TextButton(enabled=voiceReady&&!isSpeaking&&!isPaused,onClick={activeText="${item.title}. ${item.text}";chunks=activeText.split(Regex("(?<=[.!?؟])\\\\s+")).filter{it.isNotBlank()};currentChunk=0;speakFrom(0)}){Text("▶ DİNLE",color=Gold)}
+        TextButton(enabled=voiceReady&&!isSpeaking&&!isPaused,onClick={activeText="${item.title}. ${item.text}";chunks=activeText.split(Regex("(?<=[.!?؟])\\s+")).filter{it.isNotBlank()};currentChunk=0;speakFrom(0)}){Text("▶ DİNLE",color=Gold)}
         TextButton(enabled=isSpeaking,onClick={tts.stop();isSpeaking=false;isPaused=true}){Text("Ⅱ DURAKLAT",color=Gold)}
         TextButton(enabled=isPaused&&voiceReady,onClick={speakFrom(currentChunk)}){Text("▶ DEVAM",color=Gold)}
         TextButton(enabled=isSpeaking||isPaused,onClick={tts.stop();isSpeaking=false;isPaused=false;currentChunk=0}){Text("■ DURDUR",color=Gold)}
@@ -359,7 +359,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
        TextButton(onClick={
         tts.stop();isSpeaking=false;isPaused=false;currentChunk=0
         activeText="${item.title}. ${item.text}"
-        chunks=activeText.split(Regex("(?<=[.!?؟])\\\\s+")).filter{it.isNotBlank()}
+        chunks=activeText.split(Regex("(?<=[.!?؟])\\s+")).filter{it.isNotBlank()}
         if(voiceReady) speakFrom(0)
        }){Text("🔊 DİNLE",color=Gold)}
        Text(voiceWarning,color=Muted,fontSize=10.sp)
