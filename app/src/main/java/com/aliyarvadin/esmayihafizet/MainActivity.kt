@@ -316,6 +316,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
     Column(Modifier.fillMaxWidth().clickable{expanded=!expanded}.padding(15.dp)){
      Row(verticalAlignment=Alignment.CenterVertically){Text("${i+1}.",color=Gold);Spacer(Modifier.width(8.dp));Text(item.title,color=Cream,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f));Text(if(expanded)"−" else "+",color=Gold,fontSize=22.sp)}
      if(expanded){
+      if(c.title=="Esmaül Hüsna"){Text(asmaArabicNames.getOrNull(i).orEmpty(),color=Gold,fontSize=27.sp,lineHeight=42.sp,modifier=Modifier.fillMaxWidth().padding(top=14.dp),textAlign=androidx.compose.ui.text.style.TextAlign.Center);Text("DOĞRUDAN ANLAM",color=Gold,fontSize=10.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp))}
       Text(item.text,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=12.dp))
       Text("KAYNAK: ${item.source}",color=Gold,fontSize=11.sp,modifier=Modifier.padding(top=10.dp))
       Row(verticalAlignment=Alignment.CenterVertically){
