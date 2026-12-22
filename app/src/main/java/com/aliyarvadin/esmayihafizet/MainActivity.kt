@@ -36,8 +36,9 @@ private val Muted=Color(0xFFB5B4A9)
 
 class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState)
-  window.statusBarColor=android.graphics.Color.rgb(6,47,40)
-  window.navigationBarColor=android.graphics.Color.rgb(6,47,40)
+  window.statusBarColor=android.graphics.Color.rgb(17,23,20)
+  window.navigationBarColor=android.graphics.Color.rgb(17,23,20)
+  window.decorView.systemUiVisibility=0
   setContent{BirIlimApp()}
  }
 }
