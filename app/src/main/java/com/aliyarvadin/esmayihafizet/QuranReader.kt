@@ -22,8 +22,6 @@ fun QuranReaderScreen(back: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF111714))
-            .statusBarsPadding()
-            .navigationBarsPadding()
             .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
         Text(
