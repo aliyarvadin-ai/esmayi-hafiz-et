@@ -57,10 +57,11 @@ fun HadithLibraryScreen(back:()->Unit) {
     var error by remember{mutableStateOf("")}
     var query by remember{mutableStateOf("")}
     var expanded by remember{mutableIntStateOf(-1)}
-    LaunchedEffect(Unit) {
+    var reloadKey by remember{mutableIntStateOf(0)}
+    LaunchedEffect(reloadKey) {
         try {
             entries=loadBukhariSelection()
-            if(entries.size<600) error="Kaynak şu anda 600 kayıt sağlamadı. Bağlantı daha sonra yeniden denenebilir."
+            if(entries.size<600) error="Kaynak 1–700 numara aralığında ${entries.size} kayıt döndürdü; eksik numaralar veri kaynağında bulunmuyor."
         } catch(e:Exception) {
             error="Hadis verisi yüklenemedi. İnternet bağlantısını kontrol edip tekrar deneyebilirsin."
         } finally { loading=false }
@@ -81,9 +82,10 @@ fun HadithLibraryScreen(back:()->Unit) {
             Text("Hadis kayıtları yükleniyor…",color=Color(0xFFB5B4A9),modifier=Modifier.padding(top=10.dp))
         } else if(entries.isEmpty()) {
             Text(error.ifBlank{"Hadis kaydı bulunamadı."},color=Color(0xFFF1EBDD),modifier=Modifier.padding(top=16.dp))
-            TextButton(onClick={loading=true;error=""}) { Text("YENİDEN DENE",color=Color(0xFFC5A46D)) }
+            TextButton(onClick={loading=true;error="";reloadKey++}) { Text("YENİDEN DENE",color=Color(0xFFC5A46D)) }
         } else {
-            Text("${filtered.size} kayıt gösteriliyor",color=Color(0xFFC5A46D),fontSize=11.sp,modifier=Modifier.padding(vertical=8.dp))
+            Text("${filtered.size} / ${entries.size} hadis kaydı gösteriliyor",color=Color(0xFFC5A46D),fontSize=11.sp,modifier=Modifier.padding(vertical=8.dp))
+            if(error.isNotBlank()) Text(error,color=Color(0xFFE0B878),fontSize=11.sp,modifier=Modifier.padding(bottom=6.dp))
             LazyColumn(Modifier.weight(1f)) {
                 items(filtered,key={it.number}) { entry ->
                     val isOpen=expanded==entry.number
@@ -103,7 +105,7 @@ fun HadithLibraryScreen(back:()->Unit) {
                 }
                 item {
                     Text(
-                        "Veri kaynağı: fawazahmed0/hadith-api, tur-bukhari edisyonu (sürüm 1). Bu edisyonun tercüman bilgisi kaynak metaverisinde belirtilmemiştir; bu nedenle Türkçe metinler bağımsız ilmî tahkik edilmiş tercüme olarak sunulmaz. Rivayetler Sahih-i Buhârî numaralandırmasına göre gösterilir; tekrarlar farklı bablarda yeniden yer alabilir. Fıkhî hüküm yalnız tek bir hadisten çıkarılmamalıdır.",
+                        "Veri kaynağı: fawazahmed0/hadith-api, tur-bukhari edisyonu (sürüm 1). Kaynak: https://github.com/fawazahmed0/hadith-api . Bu edisyonun tercüman bilgisi kaynak metaverisinde belirtilmemiştir; Türkçe metinler bu nedenle bağımsız ilmî tahkik edilmiş tercüme olarak sunulmaz. Uygulama 1–700 hadis numarası aralığını gösterir; bu, Sahih-i Buhârî’nin tamamı değildir. Rivayetler farklı bablarda tekrar edebilir. Fıkhî hüküm yalnız tek bir hadisten çıkarılmamalıdır; şerh ve diğer deliller birlikte değerlendirilmelidir.",
                         color=Color(0xFFB5B4A9),fontSize=10.sp,lineHeight=16.sp,modifier=Modifier.padding(vertical=14.dp)
                     )
                 }
