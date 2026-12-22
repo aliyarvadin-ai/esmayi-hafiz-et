@@ -171,30 +171,54 @@ private val questions=listOf(
  }
 }
 @Composable fun HomeScreen(name:String,score:Int,done:Int,open:(Course)->Unit,quiz:()->Unit,library:()->Unit,profile:()->Unit){
- Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)){
-  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
-   Column{Text("BİRİLİM MEDRESE",color=Gold,fontWeight=FontWeight.ExtraBold,fontSize=14.sp,letterSpacing=2.sp);Text("İlimle güzelleşen bir yolculuk",color=Muted,fontSize=12.sp)}
-   Text("☾",color=Gold,fontSize=34.sp)
-  }
-  Spacer(Modifier.height(18.dp))
-  Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(24.dp)){
-   Column(Modifier.fillMaxWidth().padding(20.dp)){
-    Text("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",color=Gold,fontSize=21.sp)
-    Text("Selamünaleyküm, $name",color=Cream,fontSize=22.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp))
-    Text("Bugün ilim yolculuğunda yeni bir adım at.",color=Muted,modifier=Modifier.padding(top=5.dp))
-    Row(Modifier.fillMaxWidth().padding(top=18.dp),horizontalArrangement=Arrangement.SpaceBetween){Stat("PUAN",score.toString());Stat("TAMAMLANAN DERS",done.toString());Stat("İLİM ALANI",courses.size.toString())}
+ Column(Modifier.fillMaxSize().background(Deep)){
+  Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal=18.dp)){
+   Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=18.dp),verticalAlignment=Alignment.CenterVertically){
+    Box(Modifier.size(48.dp).background(Gold,RoundedCornerShape(16.dp)),contentAlignment=Alignment.Center){Text("ب",color=Deep,fontSize=30.sp,fontWeight=FontWeight.Bold)}
+    Spacer(Modifier.width(12.dp))
+    Column(Modifier.weight(1f)){Text("BİRİLİM",color=Cream,fontWeight=FontWeight.ExtraBold,fontSize=19.sp,letterSpacing=2.sp);Text("MEDRESE • İLİM YOLCULUĞU",color=Gold,fontSize=9.sp,letterSpacing=1.5.sp)}
+    Text("☾",color=Gold,fontSize=30.sp)
+   }
+   Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(26.dp),modifier=Modifier.fillMaxWidth()){
+    Box{
+     Column(Modifier.fillMaxWidth().padding(21.dp)){
+      Text("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",color=Gold,fontSize=20.sp)
+      Text("İlim yolculuğuna\nhoş geldin, $name",color=Cream,fontSize=25.sp,lineHeight=31.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=16.dp))
+      Text("Her gün bir ayet, bir hadis, bir hikmet.",color=Muted,fontSize=13.sp,modifier=Modifier.padding(top=8.dp))
+      Row(Modifier.fillMaxWidth().padding(top=20.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+       Stat("PUAN",score.toString());Stat("DERS",done.toString());Stat("İLİM ALANI",courses.size.toString())
+      }
+     }
+    }
+   }
+   Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF173F35)),shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth().padding(top=14.dp)){
+    Column(Modifier.padding(17.dp)){
+     Row(verticalAlignment=Alignment.CenterVertically){Text("✦",color=Gold,fontSize=20.sp);Text("  GÜNÜN HATIRLATMASI",color=Gold,fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.sp)}
+     Text("“Rabbinin yoluna hikmetle ve güzel öğütle çağır.”",color=Cream,fontSize=16.sp,fontWeight=FontWeight.SemiBold,lineHeight=23.sp,modifier=Modifier.padding(top=10.dp))
+     Text("Nahl Suresi • 125. ayet",color=Muted,fontSize=11.sp,modifier=Modifier.padding(top=6.dp))
+    }
+   }
+   Text("BUGÜN NE ÖĞRENMEK İSTERSİN?",color=Gold,fontSize=11.sp,fontWeight=FontWeight.Bold,letterSpacing=1.3.sp,modifier=Modifier.padding(top=24.dp,bottom=10.dp))
+   Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
+    QuickCard("✧","Bilgini sına","Soru-cevap",Modifier.weight(1f),quiz)
+    QuickCard("⌕","Kütüphaneyi aç","Konulara göz at",Modifier.weight(1f),library)
+   }
+   Row(Modifier.fillMaxWidth().padding(top=24.dp,bottom=10.dp),verticalAlignment=Alignment.CenterVertically){Text("İLİM YOLCULUĞU",color=Gold,fontWeight=FontWeight.Bold,fontSize=12.sp,letterSpacing=1.3.sp,modifier=Modifier.weight(1f));Text("${courses.size} bölüm",color=Muted,fontSize=11.sp)}
+   courses.forEach{c->CourseTile(c){open(c)}}
+   Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(18.dp),modifier=Modifier.fillMaxWidth().padding(top=10.dp,bottom=18.dp).clickable{profile()}){
+    Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically){Text("♙",color=Gold,fontSize=26.sp);Column(Modifier.weight(1f).padding(start=12.dp)){Text("Öğrenci profilin",color=Cream,fontWeight=FontWeight.Bold);Text("İlerlemeni ve puanlarını görüntüle",color=Muted,fontSize=11.sp)};Text("›",color=Gold,fontSize=25.sp)}
    }
   }
-  Spacer(Modifier.height(14.dp))
-  Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
-   QuickCard("🧠","Soru çöz","Bilgini sınayarak öğren",Modifier.weight(1f),quiz)
-   QuickCard("🔎","Kütüphane","Ders ve konu ara",Modifier.weight(1f),library)
+  Row(Modifier.fillMaxWidth().background(Color(0xFF041F1B)).padding(horizontal=8.dp, vertical=10.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
+   NavItem("⌂","Ana Sayfa",true){}
+   NavItem("▦","Kütüphane",false,library)
+   NavItem("✧","Soru Çöz",false,quiz)
+   NavItem("♙","Profil",false,profile)
   }
-  Text("İLİM YOLCULUĞU",color=Gold,fontWeight=FontWeight.Bold,fontSize=12.sp,letterSpacing=1.5.sp,modifier=Modifier.padding(top=22.dp,bottom=8.dp))
-  courses.forEach{c->CourseTile(c){open(c)}}
-  OutlinedButton(onClick=profile,modifier=Modifier.fillMaxWidth().padding(top=12.dp),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold)){Text("PROFİLİM · $name")}
-  Text("Oku • Anla • Uygula • Paylaş",color=Gold.copy(.8f),modifier=Modifier.align(Alignment.CenterHorizontally).padding(vertical=18.dp))
  }
+}
+@Composable fun NavItem(icon:String,label:String,active:Boolean,onClick:()->Unit){
+ Column(Modifier.clickable{onClick()}.padding(horizontal=10.dp,vertical=3.dp),horizontalAlignment=Alignment.CenterHorizontally){Text(icon,color=if(active)Gold else Muted,fontSize=20.sp);Text(label,color=if(active)Gold else Muted,fontSize=10.sp,fontWeight=if(active)FontWeight.Bold else FontWeight.Normal)}
 }
 @Composable fun Stat(label:String,value:String){Column{Text(label,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold);Text(value,color=Cream,fontSize=18.sp,fontWeight=FontWeight.Bold)}}
 @Composable fun QuickCard(icon:String,title:String,sub:String,modifier:Modifier,action:()->Unit){
