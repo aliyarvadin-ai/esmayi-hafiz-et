@@ -302,6 +302,12 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
      if(expanded){
       if(c.title=="Esmaül Hüsna"){Text(asmaArabicNames.getOrNull(i).orEmpty(),color=Gold,fontSize=27.sp,lineHeight=42.sp,modifier=Modifier.fillMaxWidth().padding(top=14.dp),textAlign=androidx.compose.ui.text.style.TextAlign.Center);Text("DOĞRUDAN ANLAM",color=Gold,fontSize=10.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp))}
       Text(item.text,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=12.dp))
+      if(c.title=="Esmaül Hüsna" && i<asmaStudies.size){
+       Text("MANASI",color=Gold,fontSize=10.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=14.dp))
+       Text(asmaStudies[i].explanation,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=5.dp))
+       Text("HAYATA YANSIYAN TECELLİ",color=Gold,fontSize=10.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp))
+       Text(asmaStudies[i].reflection,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=5.dp))
+      }
       Text("KAYNAK: ${item.source}",color=Gold,fontSize=11.sp,modifier=Modifier.padding(top=10.dp))
       Row(verticalAlignment=Alignment.CenterVertically){
        TextButton(enabled=maleVoiceAvailable,onClick={activeText="${item.title}. ${item.text}";chunks=activeText.split(Regex("(?<=[.!?])\\s+")).filter{it.isNotBlank()};chunkIndex=0;isPaused=false;isPlaying=true;tts.speak(chunks.firstOrNull().orEmpty(),TextToSpeech.QUEUE_FLUSH,null,"lesson_chunk_0")}){Text("▶ DİNLE",color=Gold)}
