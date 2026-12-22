@@ -7,6 +7,11 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.content.Context
 import java.util.Locale
+import java.net.HttpURLConnection
+import java.net.URL
+import org.json.JSONObject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -272,12 +277,13 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
     "quiz"->QuizScreen(allQuestions[qi%allQuestions.size],qi+1,score,choice,checked,{choice=it},{if(!checked&&choice>=0){checked=true;if(choice==allQuestions[qi%allQuestions.size].answer)score+=10}},{qi++;choice=-1;checked=false},{page="home"})
     "profile"->ProfileScreen(name,score,completed,{name=it},{page="home"})
     "about"->AboutScreen({page="home"})
-    else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"},{page="about"})
+    "quran"->QuranReaderScreen({page="home"})
+    else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"},{page="about"},{page="quran"})
    }
   }
  }
 }
-@Composable fun HomeScreen(name:String,score:Int,done:Int,open:(Course)->Unit,quiz:()->Unit,library:()->Unit,profile:()->Unit,about:()->Unit){
+@Composable fun HomeScreen(name:String,score:Int,done:Int,open:(Course)->Unit,quiz:()->Unit,library:()->Unit,profile:()->Unit,about:()->Unit,quran:()->Unit){
  Column(Modifier.fillMaxSize().background(Deep)){
   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal=18.dp)){
    Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=18.dp),verticalAlignment=Alignment.CenterVertically){
@@ -311,6 +317,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
     QuickCard("⌕","Kütüphaneyi aç","Konulara göz at",Modifier.weight(1f),library)
    }
    QuickCard("✦","Hakkımızda","Birİlim Medrese ve geliştirici",Modifier.fillMaxWidth().padding(top=10.dp),about)
+   QuickCard("۞","Kur’an-ı Kerim","114 sure • Arapça metin ve meal",Modifier.fillMaxWidth().padding(top=10.dp),quran)
    Row(Modifier.fillMaxWidth().padding(top=24.dp,bottom=10.dp),verticalAlignment=Alignment.CenterVertically){Text("İLİM YOLCULUĞU",color=Gold,fontWeight=FontWeight.Bold,fontSize=12.sp,letterSpacing=1.3.sp,modifier=Modifier.weight(1f));Text("${courses.size} bölüm",color=Muted,fontSize=11.sp)}
    courses.forEach{c->CourseTile(c){open(c)}}
    Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(18.dp),modifier=Modifier.fillMaxWidth().padding(top=10.dp,bottom=18.dp).clickable{profile()}){
@@ -498,5 +505,94 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
   }
   Text("Bilgi notu: Uygulamadaki eğitim içerikleri kişisel fetva yerine geçmez. Özel dinî meselelerde ehil ve güvenilir mercilere başvurulmalıdır.",color=Muted,fontSize=12.sp,lineHeight=19.sp,modifier=Modifier.padding(top=18.dp))
   Button(onClick=back,modifier=Modifier.fillMaxWidth().padding(top=18.dp)){Text("GERİ DÖN")}
+ }
+}
+
+data class QuranSurah(val number:Int,val name:String,val englishName:String,val ayahCount:Int,val revelation:String)
+data class QuranAyah(val number:Int,val arabic:String,val translation:String)
+private fun fetchJson(url:String):JSONObject{
+ val connection=URL(url).openConnection() as HttpURLConnection
+ connection.connectTimeout=15000;connection.readTimeout=20000;connection.requestMethod="GET"
+ return try { JSONObject(connection.inputStream.bufferedReader(Charsets.UTF_8).use{it.readText()}) } finally { connection.disconnect() }
+}
+private suspend fun fetchSurahList():List<QuranSurah> = withContext(Dispatchers.IO){
+ val data=fetchJson("https://api.alquran.cloud/v1/surah").getJSONArray("data")
+ (0 until data.length()).map{ i ->
+  val o=data.getJSONObject(i)
+  QuranSurah(o.getInt("number"),o.getString("name"),o.getString("englishName"),o.getInt("numberOfAyahs"),o.getString("revelationType"))
+ }
+}
+private suspend fun fetchSurahAyahs(number:Int):List<QuranAyah> = withContext(Dispatchers.IO){
+ val data=fetchJson("https://api.alquran.cloud/v1/surah/$number/editions/quran-uthmani,tr.diyanet").getJSONArray("data")
+ val arabic=data.getJSONObject(0).getJSONArray("ayahs")
+ val turkish=data.getJSONObject(1).getJSONArray("ayahs")
+ (0 until arabic.length()).map{ i ->
+  QuranAyah(arabic.getJSONObject(i).getInt("numberInSurah"),arabic.getJSONObject(i).getString("text"),turkish.getJSONObject(i).getString("text"))
+ }
+}
+@Composable fun QuranReaderScreen(back:()->Unit){
+ var surahs by remember { mutableStateOf(emptyList<QuranSurah>()) }
+ var selected by remember { mutableStateOf<QuranSurah?>(null) }
+ var ayahs by remember { mutableStateOf(emptyList<QuranAyah>()) }
+ var search by remember { mutableStateOf("") }
+ var loading by remember { mutableStateOf(false) }
+ var error by remember { mutableStateOf("") }
+ LaunchedEffect(Unit){
+  loading=true;error=""
+  try{surahs=fetchSurahList();if(surahs.size!=114) error="Sure listesi eksik geldi; bağlantıyı yenileyin."}
+  catch(e:Exception){error="Kur’an verisi alınamadı. İnternet bağlantınızı kontrol edip yeniden deneyin."}
+  loading=false
+ }
+ LaunchedEffect(selected?.number){
+  val current=selected
+  if(current!=null){
+   loading=true;error="";ayahs=emptyList()
+   try{ayahs=fetchSurahAyahs(current.number)}
+   catch(e:Exception){error="Bu surenin Arapça metni ve meali yüklenemedi. Yeniden deneyin."}
+   loading=false
+  }
+ }
+ Column(Modifier.fillMaxSize().background(Deep).padding(18.dp)){
+  Row(verticalAlignment=Alignment.CenterVertically){
+   Text(if(selected==null)"‹  ANA SAYFA" else "‹  SURE LİSTESİ",color=Gold,modifier=Modifier.clickable{if(selected!=null){selected=null;ayahs=emptyList()}else back()})
+   Spacer(Modifier.weight(1f))
+   Text("KUR’AN-I KERİM",color=Gold,fontSize=11.sp,fontWeight=FontWeight.Bold)
+  }
+  if(selected==null){
+   Text("Sureler",color=Cream,fontSize=27.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=18.dp,bottom=12.dp))
+   OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text("Sure adı veya numarası ara")})
+   if(loading) CircularProgressIndicator(color=Gold,modifier=Modifier.padding(20.dp))
+   if(error.isNotBlank()) Text(error,color=Color(0xFFFFC2B8),modifier=Modifier.padding(10.dp))
+   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top=8.dp)){
+    surahs.filter{it.name.contains(search,true)||it.englishName.contains(search,true)||it.number.toString()==search.trim()}.forEach{surah->
+     Card(Modifier.fillMaxWidth().padding(vertical=4.dp).clickable{selected=surah},colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(14.dp)){
+      Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically){
+       Box(Modifier.size(38.dp).background(Deep,RoundedCornerShape(12.dp)),contentAlignment=Alignment.Center){Text(surah.number.toString(),color=Gold,fontWeight=FontWeight.Bold)}
+       Column(Modifier.weight(1f).padding(start=12.dp)){Text(surah.name,color=Cream,fontSize=19.sp,fontWeight=FontWeight.SemiBold);Text("${surah.englishName} • ${surah.ayahCount} ayet • ${surah.revelation}",color=Muted,fontSize=11.sp)}
+       Text("›",color=Gold,fontSize=24.sp)
+      }
+     }
+    }
+   }
+   Text("Sure bilgileri ve ayet metinleri çevrimiçi AlQuran Cloud hizmetinden alınır.",color=Muted,fontSize=10.sp,modifier=Modifier.padding(top=8.dp))
+  }else{
+   Text(selected!!.name,color=Cream,fontSize=26.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=18.dp))
+   Text("${selected!!.englishName} • ${selected!!.ayahCount} ayet • ${selected!!.revelation}",color=Muted,fontSize=12.sp)
+   if(loading) CircularProgressIndicator(color=Gold,modifier=Modifier.padding(20.dp))
+   if(error.isNotBlank()) Text(error,color=Color(0xFFFFC2B8),modifier=Modifier.padding(10.dp))
+   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top=10.dp)){
+    ayahs.forEach{ayah->
+     Card(Modifier.fillMaxWidth().padding(vertical=6.dp),colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(16.dp)){
+      Column(Modifier.padding(16.dp)){
+       Text(ayah.number.toString(),color=Gold,fontSize=11.sp,fontWeight=FontWeight.Bold)
+       Text(ayah.arabic,color=Cream,fontSize=25.sp,lineHeight=43.sp,textAlign=androidx.compose.ui.text.style.TextAlign.End,modifier=Modifier.fillMaxWidth().padding(top=10.dp))
+       Divider(color=Gold.copy(alpha=.3f),modifier=Modifier.padding(vertical=12.dp))
+       Text(ayah.translation,color=Cream,fontSize=15.sp,lineHeight=24.sp)
+      }
+     }
+    }
+   }
+   Text("Arapça metin: Quran Uthmani • Türkçe meal: Diyanet İşleri (tr.diyanet). Çevrimiçi kaynak kullanılır.",color=Muted,fontSize=10.sp,modifier=Modifier.padding(top=8.dp))
+  }
  }
 }
