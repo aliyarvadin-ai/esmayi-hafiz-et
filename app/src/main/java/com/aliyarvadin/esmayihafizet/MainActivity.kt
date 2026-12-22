@@ -1,8 +1,6 @@
 package com.aliyarvadin.esmayihafizet
 
 import android.os.Bundle
-import android.media.AudioManager
-import android.media.ToneGenerator
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -20,142 +18,238 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Green = Color(0xFF073B32)
-private val Dark = Color(0xFF052B25)
-private val Gold = Color(0xFFE2B85B)
-private val Ivory = Color(0xFFF7F0DF)
+private val Green=Color(0xFF075443)
+private val Deep=Color(0xFF062F28)
+private val Gold=Color(0xFFE2BC69)
+private val Cream=Color(0xFFF7F1E5)
+private val Muted=Color(0xFFB9C9C0)
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        window.statusBarColor = android.graphics.Color.rgb(5,43,37)
-        window.navigationBarColor = android.graphics.Color.rgb(5,43,37)
-        setContent { EsmaApp() }
-    }
+class MainActivity:ComponentActivity(){
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState)
+  window.statusBarColor=android.graphics.Color.rgb(6,47,40)
+  window.navigationBarColor=android.graphics.Color.rgb(6,47,40)
+  setContent{BirIlimApp()}
+ }
 }
-
-data class Question(val text:String, val options:List<String>, val answer:Int, val note:String)
-private val questions = listOf(
- Question("Kur’an-ı Kerim’in ilk suresi hangisidir?", listOf("Bakara","Fâtiha","İhlâs","Nâs"),1,"Fâtiha suresi Mushaf’ın ilk suresidir."),
- Question("İslam’ın şartı kaçtır?", listOf("Dört","Beş","Altı","Yedi"),1,"İslam’ın beş şartı vardır."),
- Question("Son peygamber kimdir?", listOf("Hz. İsa","Hz. Musa","Hz. Muhammed","Hz. İbrahim"),2,"İslam inancına göre son peygamber Hz. Muhammed’dir."),
- Question("Kur’an hangi ayda indirilmeye başlanmıştır?", listOf("Muharrem","Recep","Ramazan","Şevval"),2,"Kur’an’ın indirilmeye başlanması Ramazan ayındadır."),
- Question("Günde kaç vakit namaz farzdır?", listOf("Üç","Dört","Beş","Altı"),2,"Müslümanlara beş vakit namaz farzdır.")
+data class Lesson(val title:String,val text:String,val source:String)
+data class Course(val icon:String,val title:String,val subtitle:String,val lessons:List<Lesson>)
+data class Question(val topic:String,val text:String,val options:List<String>,val answer:Int,val note:String,val source:String)
+private fun l(t:String,b:String,s:String="Kur’an-ı Kerim ve temel İslami ilimler kaynakları")=Lesson(t,b,s)
+private val courses=listOf(
+ Course("📖","Kur’an-ı Kerim","Sureler, ayetler ve Kur’an ilimleri",listOf(
+  l("Kur’an’a giriş","Kur’an-ı Kerim, İslam inancına göre Allah’ın Cebrâil aracılığıyla Hz. Muhammed’e vahyettiği son ilahî kitaptır. 114 sureden oluşur; Müslümanlar onu okur, anlamaya çalışır ve hayatlarına rehber edinir.","Bakara 2:2; İsrâ 17:9"),
+  l("Fâtiha Suresi","Fâtiha; hamd, kulluk, yardım dileme ve doğru yola hidayet isteme temalarını taşır. Namazda okunan temel suredir. Ayetleri anlamıyla birlikte öğrenmek, kulluk bilincini güçlendirir.","Fâtiha 1:1-7"),
+  l("Bakara Suresi","Bakara suresi iman, ibadet, ahlak, aile ve toplum hayatına dair hükümler içerir. İlk ayetleri Kur’an’ın takva sahipleri için hidayet rehberi olduğunu bildirir.","Bakara 2:1-5"),
+  l("Kur’an’ı anlama yöntemi","Ayetleri anlamada bağlam, sure bütünlüğü, nüzul ortamı, Arapça dil özellikleri ve güvenilir tefsirler önemlidir. Ayetler bağlamından koparılarak hüküm çıkarılmamalıdır.","Usûlü’t-tefsir")
+ )),
+ Course("📜","Hadis ve Sünnet","Hadisler, açıklamalar ve hadis ilimleri",listOf(
+  l("Hadis ve sünnet nedir?","Hadis, Hz. Peygamber’e nispet edilen söz, fiil, takrir ve özelliklerdir. Sünnet onun dinî rehberliğini ve örnek yaşayışını ifade eder. Rivayetler sened ve metin yönünden incelenir.","Hadis usulü"),
+  l("Niyet hadisi","“Ameller niyetlere göredir.” Bu hadis, ibadet ve davranışların değerinde niyetin belirleyici olduğunu öğretir. İhlas, işi Allah rızası için yapmaya yönelmektir.","Buhârî, Bed’ü’l-vahy 1; Müslim, İmâre 155"),
+  l("Merhamet ve kolaylık","Peygamberî öğretide insanlara kolaylaştırıcı ve merhametli davranmak teşvik edilir. Kolaylaştırmak, dinin açık hükümlerini yok saymak değil, doğruyu güzel üslupla anlatmaktır.","Buhârî, İlim 11; Müslim, Cihâd 6"),
+  l("Hadis dereceleri","Hadis usulünde sahih, hasen ve zayıf gibi terimler kullanılır. Rivayetin derecesi ravilerin güvenilirliği, senedin devamlılığı ve metin incelemesi gibi ölçütlerle değerlendirilir.","İbnü’s-Salâh, Ulûmü’l-hadîs")
+ )),
+ Course("✨","Esmaül Hüsna","Allah’ın güzel isimleri ve anlamları",listOf(
+  l("Er-Rahmân","Rahmeti bütün varlıkları kuşatan anlamındadır. Bu ismi tanımak, Allah’ın rahmetinden ümit kesmemeyi ve insanlara, hayvanlara merhametle davranmayı hatırlatır.","Fâtiha 1:3; Haşr 59:22"),
+  l("Er-Rahîm","Rahmeti sürekli ve özel şekilde tecelli eden anlamındadır. Besmele ve Fâtiha’da Rahmân ismiyle birlikte anılır.","Fâtiha 1:3"),
+  l("El-Melik","Mülkün ve hükümranlığın gerçek sahibinin Allah olduğunu ifade eder. İnsana sahip olduğu imkânların emanet olduğunu hatırlatır.","Haşr 59:23"),
+  l("El-Kuddûs","Allah’ın her türlü eksiklikten münezzeh olduğunu bildirir. Kulda arınma, temiz niyet ve saygı bilincini besler.","Haşr 59:23"),
+  l("Es-Selâm","Esenlik ve selamet kaynağı olan, eksiklikten uzak bulunan demektir. Müslüman selamı yayarak güven ve barışa katkı sunar.","Haşr 59:23"),
+  l("El-Alîm ve El-Hakîm","El-Alîm her şeyi bilen; El-Hakîm ise hüküm ve işlerinde hikmet sahibi olan anlamındadır. Bu isimler Allah’ın ilim ve hikmetini hatırlatır.","Bakara 2:32; Haşr 59:24")
+ )),
+ Course("⚖️","Mezhepler ve Fıkıh","Hanefî, Şâfiî, Mâlikî, Hanbelî ve fıkıh",listOf(
+  l("Fıkıh nedir?","Fıkıh, amelî dinî hükümleri delillerinden anlama ilmidir. Kur’an, sünnet, icmâ ve kıyas gibi delillerin yorumlanmasını ve günlük hayata uygulanmasını inceler.","Klasik fıkıh usulü eserleri"),
+  l("Hanefî mezhebi","İmam Ebû Hanîfe’nin ilmî birikimi etrafında oluşmuştur. Ebû Yûsuf ve Muhammed eş-Şeybânî gibi öğrencileri mezhebin sistemleşmesinde önemli rol oynamıştır.","Serahsî, el-Mebsût; Kâsânî, Bedâi‘"),
+  l("Şâfiî mezhebi","İmam Muhammed b. İdrîs eş-Şâfiî’nin içtihat yöntemi etrafında gelişmiştir. İmam Şâfiî fıkıh usulünün sistemleşmesine önemli katkı sağlamıştır.","Şâfiî, el-Ümm; er-Risâle"),
+  l("Mâlikî mezhebi","İmam Mâlik’in ilmî mirasına dayanır. Medine ehlinin uygulamasına verdiği önemle tanınır.","Mâlik, el-Muvatta; Sahnûn, el-Müdevvene"),
+  l("Hanbelî mezhebi","İmam Ahmed b. Hanbel’in hadis ve fıkıh birikimi etrafında şekillenmiştir. Rivayetlere ve naslara bağlılık mezhebin belirgin özelliklerindendir.","İbn Kudâme, el-Muğnî"),
+  l("Mezhep farklılıkları","Mezhepler birçok amelî meselenin delillerini yorumlama ve hüküm çıkarma yöntemlerinde farklılaşır. Bir görüş aktarılırken hangi mezhebe ait olduğu belirtilmelidir. Kişisel meselelerde ehil uzmana danışılmalıdır.","Dört mezhebin temel fıkıh kaynakları")
+ )),
+ Course("🕌","İbadet Rehberi","Abdest, gusül, namaz, oruç, zekât, hac",listOf(
+  l("Abdest","Abdest, belirli organların usulüne uygun yıkanması ve mesh edilmesiyle yapılan hükmî temizliktir. Namaz gibi ibadetler için şarttır. Ayrıntılı hükümler mezheplere göre incelenir.","Mâide 5:6"),
+  l("Gusül","Gusül, gerekli durumlarda yapılan büyük hükmî temizliktir. Gerektiren durumlar ve geçerlilik şartları fıkıh kitaplarında açıklanır.","Nisâ 4:43; Mâide 5:6"),
+  l("Namaz","Namaz, Müslümanın Allah ile bağını canlı tutan temel ibadettir. Vakitleri, şartları ve rükünleri fıkıh ilminde ayrıntılı biçimde öğretilir.","Ankebût 29:45; Nisâ 4:103"),
+  l("Oruç","Ramazan orucu, tan yerinin ağarmasından güneşin batışına kadar niyet ederek yeme, içme ve orucu bozan davranışlardan uzak durmaktır. Hastalık ve yolculuk gibi mazeretlerin hükümleri ayrıca ele alınır.","Bakara 2:183-185"),
+  l("Zekât ve hac","Zekât, şartları oluşan malın belirli kısmını hak sahiplerine vermektir. Hac, gücü yeten Müslümanın ömründe bir kez yerine getirmesi gereken ibadettir.","Tevbe 9:60; Âl-i İmrân 3:97")
+ )),
+ Course("🌙","Peygamberler Tarihi","Kur’an’da adı geçen peygamberler ve kıssalar",listOf(
+  l("Peygamberlik","Peygamberler Allah’ın mesajını insanlara bildirmekle görevlendirilen elçilerdir. Kur’an kıssaları tevhid, sabır, adalet ve ibret bilinci kazandırır.","Bakara 2:136; Enbiyâ 21:25"),
+  l("Hz. Âdem","Kur’an’da Hz. Âdem’in yaratılışı, kendisine isimlerin öğretilmesi, imtihanı ve tövbesi anlatılır. Kıssa, hata karşısında pişmanlık ve Allah’a yönelişi öğretir.","Bakara 2:30-39"),
+  l("Hz. Nuh","Hz. Nuh kavmini uzun süre Allah’a kulluğa çağırmış, sabır ve kararlılığın örneği olmuştur.","Hûd 11:25-49"),
+  l("Hz. İbrahim","Tevhid mücadelesi, teslimiyeti ve Kâbe’nin inşasındaki rolüyle anılır. Kur’an onu hanif ve Allah’a yönelen bir örnek olarak tanıtır.","Bakara 2:124-129"),
+  l("Hz. Musa ve Hz. İsa","Hz. Musa’nın Firavun karşısındaki mücadelesi ve Hz. İsa’nın mucizeleri Kur’an’da anlatılır. Her ikisi de Allah’ın elçileridir.","Kasas 28; Âl-i İmrân 3:45-55")
+ )),
+ Course("🏛️","Siyer ve İslam Tarihi","Hz. Muhammed’in hayatı ve İslam tarihi",listOf(
+  l("Mekke dönemi","Peygamberliğin başlamasından hicrete kadar geçen dönemdir. Tevhid çağrısı, ilk Müslümanlar, baskılar ve Habeşistan hicreti bu dönemin konularıdır.","İbn Hişâm, es-Sîre"),
+  l("Hicret ve Medine","Hicret Mekke’den Medine’ye göçtür. Medine’de kardeşlik, toplumsal düzen ve farklı topluluklarla ilişkiler siyerin temel konularındandır.","İbn Hişâm; Medine Vesikası"),
+  l("Hudeybiye","Hudeybiye Antlaşması barış ortamı ve tebliğ imkânı oluşturmuştur. Olay, uzun vadeli sonuçlarıyla siyerin önemli dönüm noktalarındandır.","İbn Hişâm; Buhârî, Megâzî"),
+  l("Veda Hutbesi","Veda Hutbesi rivayetleri can, mal ve onurun dokunulmazlığı, emanet, aile sorumluluğu ve kardeşlik ilkelerini içerir. Farklı rivayet lafızlarına dikkat edilmelidir.","Hadis ve siyer kaynakları")
+ )),
+ Course("🤝","Sahabe Hayatı","İlk Müslümanlar ve örnek şahsiyetler",listOf(
+  l("Sahabe kimdir?","Sahabe, Hz. Peygamber’e iman ederek onu görmüş ve Müslüman olarak vefat etmiş kimseler için kullanılan terimdir. Kur’an’ın anlaşılması ve sünnetin aktarılmasında önemli yere sahiptir.","Hadis ve siyer usulü"),
+  l("Hz. Ebû Bekir","İlk halifedir ve Hz. Peygamber’in yakın dostudur. Hicret yol arkadaşlığı ve Kur’an’ın mushaf hâline getirilmesi sürecindeki rolüyle tanınır.","Taberî, Târîh"),
+  l("Hz. Ömer","İkinci halifedir. Yönetim, adalet ve kamu düzeni alanındaki uygulamaları İslam tarihi kaynaklarında geniş yer tutar.","Taberî; İbn Sa‘d"),
+  l("Hz. Osman ve Hz. Ali","Hz. Osman döneminde mushaf nüshalarının çoğaltılması önemli bir gelişmedir. Hz. Ali ilmi, cesareti ve halifeliğiyle tanınır.","Buhârî, Fedâilü’l-Kur’ân; tarih kaynakları"),
+  l("Bilâl-i Habeşî","İnancı uğruna gördüğü eziyetlere sabretmesi ve ilk müezzinlerden olmasıyla tanınır. Hayatı sebat ve teslimiyet örneğidir.","Siyer ve tabakât kaynakları")
+ )),
+ Course("🤲","Dua ve Sureler","Günlük dualar, kısa sureler ve anlamları",listOf(
+  l("Dua adabı","Dua, kulun Allah’a yönelip ihtiyaçlarını O’na arz etmesidir. Samimiyet, hamd, salavat, helal lokma ve güzel beklenti dua adabında zikredilir.","Bakara 2:186; Mü’min 40:60"),
+  l("Rabbenâ âtinâ","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ — Rabbimiz, bize dünyada da ahirette de iyilik ver ve bizi ateş azabından koru.","Bakara 2:201"),
+  l("İhlâs Suresi","İhlâs suresi Allah’ın birliğini ve hiçbir şeye muhtaç olmadığını bildirir. Tevhid inancının özlü ifadelerindendir.","İhlâs 112:1-4"),
+  l("Felak ve Nâs","Felak ve Nâs sureleri kötülüklerden ve vesveseden Allah’a sığınmayı öğretir.","Felak 113; Nâs 114")
+ )),
+ Course("🌿","Ahlak ve Adap","Güzel ahlak, kul hakkı ve günlük hayat",listOf(
+  l("Doğruluk","Doğruluk söz ve davranışta gerçeğe bağlı kalmaktır. Güvenilirlik, insanların haklarını korumayı ve emanete riayet etmeyi gerektirir.","Tevbe 9:119; Ahzâb 33:70"),
+  l("Kul hakkı","Kul hakkı, başka insanların maddi veya manevi haklarını ihlal etmektir. Haksızlık yapan kişi tövbenin yanında mümkünse hakkı iade etmeli ve helallik istemelidir.","Nisâ 4:29; Müslim, Birr 58"),
+  l("Gıybet ve iftira","Gıybet, kişinin arkasından hoşlanmayacağı bir özelliğini doğru olsa bile anmaktır. İftira ise gerçek olmayan bir şeyi isnat etmektir.","Hucurât 49:12"),
+  l("Aile ve komşuluk","Aileye iyi davranmak, komşuya eziyet etmemek, ihtiyaç sahibini gözetmek ve güzel söz söylemek temel ahlak ilkelerindendir.","Nisâ 4:36")
+ )),
+ Course("🔤","Arapça ve Tecvid","Harfler, harekeler ve Kur’an okuma",listOf(
+  l("Arapça harfleri","Kur’an Arapçasını öğrenmeye harflerin mahreç ve sıfatlarını tanıyarak başlanır. Harflerin kelime başı, ortası ve sonundaki yazılışları değişebilir.","Elifba ve tecvid kaynakları"),
+  l("Hareke ve med","Fetha, kesra ve damme kısa sesleri; med işaretleri uzatmaları gösterir. Doğru okuma için sesli tekrar ve hoca düzeltmesi önemlidir.","Temel tecvid kaynakları"),
+  l("Tecvid","Tecvid, Kur’an harflerini mahreç ve sıfatlarına uygun okumayı öğretir. Dinleme, taklit ve ehil bir hocadan düzeltme almak öğrenmeyi destekler.","İbnü’l-Cezerî, el-Mukaddime")
+ )),
+ Course("🕊️","İman ve Akaid","İman esasları ve temel kavramlar",listOf(
+  l("İmanın şartları","İman esasları Allah’a, meleklere, kitaplara, peygamberlere, ahiret gününe ve kadere iman başlıklarıyla öğretilir.","Müslim, Îmân 1"),
+  l("Tevhid","Tevhid, Allah’ın bir ve eşsiz olduğuna inanmaktır. İhlâs suresi bu inancı özlü biçimde ifade eder.","İhlâs Suresi"),
+  l("Ahiret inancı","Ahiret inancı ölümden sonra diriliş, hesap, mizan, cennet ve cehennem konularını kapsar. İnsana sorumluluk ve hesap bilinci kazandırır.","Zilzâl 99; Kâria 101")
+ )),
+ Course("🏡","Aile ve Günlük Hayat Fıkhı","Aile, alışveriş, helal ve haram",listOf(
+  l("Aile sorumluluğu","Aile hayatında karşılıklı haklar, merhamet, danışma ve sorumluluk esastır. Nikâh, mehir, nafaka ve boşanma hükümleri mezheplere göre uzmanlık gerektirir.","Nisâ 4:19; Rûm 30:21"),
+  l("Alışveriş ahlakı","Alışverişte karşılıklı rıza, açık bilgi, ölçü ve tartıda doğruluk esastır. Aldatma ve haksız kazanç fıkıhta ayrıca incelenir.","Nisâ 4:29; Mutaffifîn 83:1-3"),
+  l("Helal ve haram","Helal ve haram hükümleri güvenilir delillere dayanarak öğrenilmelidir. Şüpheli konularda acele hüküm vermek yerine uzman kaynaklara başvurulmalıdır.","Bakara 2:168; Buhârî, Îmân 39")
+ )),
+ Course("📚","İslam Medeniyeti","İlim, eğitim ve medeniyet tarihi",listOf(
+  l("İlim geleneği","Camiler, medreseler, kütüphaneler ve ilim halkaları eğitim hayatının merkezleri olmuştur. Matematik, tıp, astronomi ve dil alanlarında önemli çalışmalar yapılmıştır.","İslam bilim tarihi araştırmaları"),
+  l("Medreseler","Medreseler, İslam dünyasında ilimlerin düzenli biçimde öğretildiği kurumlardır. Eğitim programları dönem ve bölgeye göre farklılaşmıştır.","İslam eğitim tarihi"),
+  l("İlim insanları","Hârizmî matematik, İbn Sînâ tıp ve felsefe, Bîrûnî astronomi ve coğrafya alanlarında etkili eserler vermiştir. İsimler tarihsel bağlamları içinde incelenmelidir.","Bilim tarihi kaynakları")
+ ))
+)
+private val questions=listOf(
+ Question("Kur’an","Kur’an-ı Kerim kaç sureden oluşur?",listOf("110","112","114","116"),2,"Kur’an 114 sureden oluşur.","Kur’an-ı Kerim"),
+ Question("Kur’an","Mushaf’ın ilk suresi hangisidir?",listOf("Bakara","Fâtiha","İhlâs","Nâs"),1,"Mushaf Fâtiha suresiyle başlar.","Fâtiha Suresi"),
+ Question("Kur’an","En uzun sure hangisidir?",listOf("Âl-i İmrân","Nisâ","Bakara","Mâide"),2,"En uzun sure Bakara suresidir.","Kur’an-ı Kerim"),
+ Question("İman","İmanın şartı kaçtır?",listOf("Dört","Beş","Altı","Yedi"),2,"Cibrîl hadisinde altı iman esası sayılır.","Müslim, Îmân 1"),
+ Question("İbadet","Günde kaç vakit farz namaz vardır?",listOf("Üç","Dört","Beş","Altı"),2,"Farz namazlar beş vakittir.","Nisâ 4:103"),
+ Question("Hadis","Amellerin değerinde belirleyici unsur nedir?",listOf("Niyet","Yaş","Mekân","Zenginlik"),0,"Niyet hadisi amellerin niyetlere bağlı olduğunu bildirir.","Buhârî, Bed’ü’l-vahy 1"),
+ Question("Esmaül Hüsna","Er-Rahmân ne anlama gelir?",listOf("Mutlak hükümran","Engin merhamet sahibi","Her şeyi bilen","Rızık veren"),1,"Er-Rahmân rahmeti bütün varlıkları kuşatan anlamındadır.","Fâtiha 1:3"),
+ Question("Fıkıh","Dört yaygın Sünnî fıkıh mezhebi hangileridir?",listOf("Hanefî, Şâfiî, Mâlikî, Hanbelî","Caferî, Zeydî, İbâzî, Hanefî","Şâfiî, Eş’arî, Mâtürîdî, Hanbelî","Hanefî, Selefî, Mâlikî, Caferî"),0,"Yaygın dört Sünnî fıkıh mezhebi bu dört mezheptir.","Fıkıh tarihi"),
+ Question("Siyer","Hicret hangi şehirden hangi şehre yapılmıştır?",listOf("Medine’den Mekke’ye","Mekke’den Medine’ye","Taif’ten Mekke’ye","Kudüs’ten Medine’ye"),1,"Müslümanlar Mekke’den Medine’ye hicret etmiştir.","Siyer kaynakları"),
+ Question("Peygamberler","Kur’an’da adı en çok geçen peygamber kimdir?",listOf("İbrahim","İsa","Musa","Nuh"),2,"Kur’an’da Hz. Musa’nın kıssası birçok yerde anlatılır.","Kur’an-ı Kerim"),
+ Question("Sahabe","İlk halife kimdir?",listOf("Ömer","Osman","Ali","Ebû Bekir"),3,"Hz. Ebû Bekir ilk halifedir.","İslam tarihi"),
+ Question("Dua","Rabbenâ âtinâ duası hangi surededir?",listOf("Bakara","Yâsîn","Meryem","Rahmân"),0,"Dua Bakara suresinin 201. ayetindedir.","Bakara 2:201"),
+ Question("Ahlak","Bir kişinin arkasından hoşlanmayacağı özelliğini anmaya ne denir?",listOf("Şükür","Gıybet","İnfak","Tevekkül"),1,"Bu davranış gıybettir.","Hucurât 49:12"),
+ Question("İbadet","Oruç hükümleri hangi surede açıklanır?",listOf("Bakara","Fâtiha","Enfâl","Kehf"),0,"Oruç hükümleri Bakara 183-185. ayetlerde yer alır.","Bakara 2:183-185"),
+ Question("Kur’an","Kur’an’ın son suresi hangisidir?",listOf("Felak","İhlâs","Nâs","Kevser"),2,"Mushaf’ın son suresi Nâs’tır.","Kur’an-ı Kerim"),
+ Question("Hadis","Hadis ilminde sened neyi ifade eder?",listOf("Rivayet zinciri","Ayetin meali","Kitabın bölümü","Şairin adı"),0,"Sened, hadisi nakleden raviler zinciridir.","Hadis usulü"),
+ Question("Peygamberler","Kâbe’nin temellerini yükselten peygamberler kimlerdir?",listOf("Âdem ve Nuh","Musa ve Harun","İbrahim ve İsmail","Dâvûd ve Süleyman"),2,"Kur’an’da İbrahim ve İsmail’in Kâbe’nin temellerini yükselttiği bildirilir.","Bakara 2:127"),
+ Question("İman","Tevhid ne demektir?",listOf("Allah’ın birliğine inanmak","Çok tanrılı inanç","Tarih bilmek","Dünyayı terk etmek"),0,"Tevhid Allah’ın bir ve eşsiz olduğuna inanmaktır.","İhlâs Suresi"),
+ Question("Sahabe","İlk müezzin olarak tanınan sahabi kimdir?",listOf("Bilâl-i Habeşî","Hâlid b. Velîd","Selmân-ı Fârisî","Zeyd b. Sâbit"),0,"Bilâl-i Habeşî ilk müezzin olarak tanınır.","Siyer kaynakları"),
+ Question("Kur’an","Kur’an’da adı açıkça geçen kadın kimdir?",listOf("Âsiye","Meryem","Hatice","Fâtıma"),1,"Hz. Meryem Kur’an’da adıyla anılır.","Meryem Suresi"),
+ Question("İbadet","Hac ibadeti hangi şehirde yerine getirilir?",listOf("Medine","Kudüs","Mekke","Taif"),2,"Hac Mekke ve çevresindeki belirlenmiş kutsal mekânlarda yapılır.","Âl-i İmrân 3:97")
 )
 
-@Composable fun EsmaApp() {
- var page by remember { mutableStateOf("home") }
- var name by remember { mutableStateOf("Misafir") }
- var score by remember { mutableIntStateOf(0) }
- var index by remember { mutableIntStateOf(0) }
- var choice by remember { mutableIntStateOf(-1) }
- var checked by remember { mutableStateOf(false) }
- MaterialTheme(colorScheme = darkColorScheme(primary=Gold, secondary=Gold, background=Dark, surface=Green, onPrimary=Dark, onSecondary=Dark, onBackground=Ivory, onSurface=Ivory)) {
-  Surface(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(), color=Dark) {
-   when(page) {
-    "quiz" -> QuizPage(questions[index % questions.size], index+1, score, choice, checked,
-      { if(!checked) choice=it },
-      { if(!checked && choice>=0) { checked=true; if(choice==questions[index % questions.size].answer) { score+=10; ToneGenerator(AudioManager.STREAM_MUSIC,80).startTone(ToneGenerator.TONE_PROP_ACK,180) } else { ToneGenerator(AudioManager.STREAM_MUSIC,70).startTone(ToneGenerator.TONE_PROP_NACK,220) } } },
-      { index++; choice=-1; checked=false }, { page="home" })
-    "profile" -> ProfilePage(name, score, { name=it }, { page="home" })
-    "soon" -> CenterPage("Bu bölüm hazırlanıyor", "Yeni içerikler sırayla eklenecek.") { page="home" }
-    else -> HomePage(name, score, { page="quiz" }, { page="profile" }, { page="soon" })
+@Composable fun BirIlimApp(){
+ var page by remember{mutableStateOf("home")}
+ var selected by remember{mutableStateOf(courses.first())}
+ var search by remember{mutableStateOf("")}
+ var name by remember{mutableStateOf("Misafir")}
+ var score by remember{mutableIntStateOf(0)}
+ var qi by remember{mutableIntStateOf(0)}
+ var choice by remember{mutableIntStateOf(-1)}
+ var checked by remember{mutableStateOf(false)}
+ var completed by remember{mutableIntStateOf(0)}
+ MaterialTheme(colorScheme=darkColorScheme(primary=Gold,secondary=Gold,background=Deep,surface=Green,onPrimary=Deep,onBackground=Cream,onSurface=Cream)){
+  Surface(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),color=Deep){
+   when(page){
+    "course"->CourseScreen(selected,{page="home"},{completed++})
+    "library"->LibraryScreen(search,{search=it},{selected=it;page="course"},{page="home"})
+    "quiz"->QuizScreen(questions[qi%questions.size],qi+1,score,choice,checked,{choice=it},{if(!checked&&choice>=0){checked=true;if(choice==questions[qi%questions.size].answer)score+=10}},{qi++;choice=-1;checked=false},{page="home"})
+    "profile"->ProfileScreen(name,score,completed,{name=it},{page="home"})
+    else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"})
    }
   }
  }
 }
-
-@Composable fun HomePage(name:String, score:Int, quiz:()->Unit, profile:()->Unit, soon:()->Unit) {
- Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
-  Row(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.SpaceBetween, verticalAlignment=Alignment.CenterVertically) {
-   Column { Text("BİRİLİM MEDRESE", color=Gold, fontSize=13.sp, fontWeight=FontWeight.Bold, letterSpacing=2.sp); Text("İlimle güzelleşen bir yolculuk", color=Ivory.copy(.7f), fontSize=12.sp) }
-   Text("✦", color=Gold, fontSize=32.sp)
+@Composable fun HomeScreen(name:String,score:Int,done:Int,open:(Course)->Unit,quiz:()->Unit,library:()->Unit,profile:()->Unit){
+ Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)){
+  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+   Column{Text("BİRİLİM MEDRESE",color=Gold,fontWeight=FontWeight.ExtraBold,fontSize=14.sp,letterSpacing=2.sp);Text("İlimle güzelleşen bir yolculuk",color=Muted,fontSize=12.sp)}
+   Text("☾",color=Gold,fontSize=34.sp)
   }
-  Spacer(Modifier.height(26.dp))
-  Card(colors=CardDefaults.cardColors(containerColor=Green), shape=RoundedCornerShape(24.dp)) {
-   Column(Modifier.fillMaxWidth().padding(22.dp)) {
-    Text("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", color=Gold, fontSize=23.sp)
-    Spacer(Modifier.height(14.dp))
-    Text("İlim yolculuğuna hoş geldin", color=Ivory, fontSize=23.sp, fontWeight=FontWeight.Bold)
-    Text("Oku, anla, öğren ve hayatına taşı.", color=Ivory.copy(.75f), modifier=Modifier.padding(top=8.dp))
-    Spacer(Modifier.height(18.dp))
-    Row(horizontalArrangement=Arrangement.spacedBy(9.dp)) { Pill("PUAN",score.toString()); Pill("SERİ","0 gün"); Pill("SEVİYE","1") }
+  Spacer(Modifier.height(18.dp))
+  Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(24.dp)){
+   Column(Modifier.fillMaxWidth().padding(20.dp)){
+    Text("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",color=Gold,fontSize=21.sp)
+    Text("Selamünaleyküm, $name",color=Cream,fontSize=22.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp))
+    Text("Bugün ilim yolculuğunda yeni bir adım at.",color=Muted,modifier=Modifier.padding(top=5.dp))
+    Row(Modifier.fillMaxWidth().padding(top=18.dp),horizontalArrangement=Arrangement.SpaceBetween){Stat("PUAN",score.toString());Stat("TAMAMLANAN DERS",done.toString());Stat("İLİM ALANI",courses.size.toString())}
    }
   }
-  Spacer(Modifier.height(24.dp))
-  Text("YOLCULUĞUN", color=Gold, fontSize=12.sp, fontWeight=FontWeight.Bold, letterSpacing=2.sp)
-  Spacer(Modifier.height(10.dp))
-  Tile("📖","İlim Medresesi","İslami bilgi sorularını cevapla",quiz)
-  Tile("🌙","Hafızlık Odası","Sureleri ve ayetleri ezberle",soon)
-  Tile("🕌","30 Cüz Yolculuğu","Hafızlık haritanda ilerle",soon)
-  Tile("🌿","Maneviyat Bahçesi","Günlük dua ve güzel alışkanlıklar",soon)
-  Tile("🏅","Başarılarım","Rozetlerini ve gelişimini gör",soon)
-  Tile("⚖️","Mezhepler ve Fıkıh","Hanefî, Şâfiî, Mâlikî ve Hanbelî hükümleri",soon)
-  Tile("🕌","İbadet Rehberi","Abdest, namaz, oruç, zekât ve hac",soon)
-  Tile("📜","Hadis ve Sünnet","Hadis kavramları ve güzel ahlak",soon)
-  Tile("🌙","Peygamberler Tarihi","Peygamberlerin hayatı ve kıssalar",soon)
-  Tile("🏛️","Siyer ve İslam Tarihi","Asr-ı saadet ve İslam medeniyeti",soon)
-  Tile("🤝","Sahabe","Örnek şahsiyetler ve hayatları",soon)
-  Tile("✨","Esmaül Hüsna","Allah’ın güzel isimleri",soon)
-  Tile("🤲","Dua ve Sureler","Okunuş, anlam ve tekrar",soon)
-  Tile("🌿","Ahlak ve Adap","Kul hakkı ve günlük hayat",soon)
-  OutlinedButton(onClick=profile, modifier=Modifier.fillMaxWidth().padding(top=12.dp), colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold)) { Text("PROFİLİM · $name") }
-  Text("İlim, sabır ve güzel niyetle…", color=Gold.copy(.75f), modifier=Modifier.align(Alignment.CenterHorizontally).padding(top=18.dp))
- }
-}
-@Composable fun Pill(label:String,value:String) {
- Column(Modifier.background(Dark, RoundedCornerShape(12.dp)).padding(horizontal=13.dp, vertical=9.dp)) {
-  Text(label,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold); Text(value,color=Ivory,fontSize=16.sp,fontWeight=FontWeight.Bold)
- }
-}
-@Composable fun Tile(icon:String,title:String,sub:String,action:()->Unit) {
- Card(Modifier.fillMaxWidth().padding(vertical=5.dp).clickable { action() }, colors=CardDefaults.cardColors(containerColor=Green), shape=RoundedCornerShape(15.dp)) {
-  Row(Modifier.padding(15.dp), verticalAlignment=Alignment.CenterVertically) {
-   Text(icon,fontSize=25.sp); Spacer(Modifier.width(13.dp))
-   Column(Modifier.weight(1f)) { Text(title,color=Ivory,fontWeight=FontWeight.Bold,fontSize=16.sp); Text(sub,color=Ivory.copy(.65f),fontSize=12.sp) }
-   Text("›",color=Gold,fontSize=28.sp)
-  }
- }
-}
-@Composable fun QuizPage(q:Question,number:Int,score:Int,choice:Int,checked:Boolean,onChoice:(Int)->Unit,onCheck:()->Unit,onNext:()->Unit,onBack:()->Unit) {
- Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
-  Text("‹  ANA SAYFA",color=Gold,modifier=Modifier.clickable { onBack() })
-  Spacer(Modifier.height(22.dp)); Text("İLİM MEDRESESİ",color=Gold,fontSize=12.sp,fontWeight=FontWeight.Bold,letterSpacing=2.sp)
-  Text("Soru $number · $score puan",color=Ivory.copy(.7f)); Spacer(Modifier.height(18.dp))
-  Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(20.dp)) { Text(q.text,color=Ivory,fontSize=22.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(22.dp)) }
   Spacer(Modifier.height(14.dp))
-  q.options.forEachIndexed { i,opt ->
-   Card(Modifier.fillMaxWidth().padding(vertical=5.dp).clickable { onChoice(i) },colors=CardDefaults.cardColors(containerColor=if(choice==i) Gold.copy(.22f) else Green),shape=RoundedCornerShape(13.dp)) {
-    Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically) { Text("${'A'+i}",color=Gold,fontWeight=FontWeight.Bold); Spacer(Modifier.width(12.dp)); Text(opt,color=Ivory) }
+  Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
+   QuickCard("🧠","Soru çöz","Bilgini sınayarak öğren",Modifier.weight(1f),quiz)
+   QuickCard("🔎","Kütüphane","Ders ve konu ara",Modifier.weight(1f),library)
+  }
+  Text("İLİM YOLCULUĞU",color=Gold,fontWeight=FontWeight.Bold,fontSize=12.sp,letterSpacing=1.5.sp,modifier=Modifier.padding(top=22.dp,bottom=8.dp))
+  courses.forEach{c->CourseTile(c){open(c)}}
+  OutlinedButton(onClick=profile,modifier=Modifier.fillMaxWidth().padding(top=12.dp),colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold)){Text("PROFİLİM · $name")}
+  Text("Oku • Anla • Uygula • Paylaş",color=Gold.copy(.8f),modifier=Modifier.align(Alignment.CenterHorizontally).padding(vertical=18.dp))
+ }
+}
+@Composable fun Stat(label:String,value:String){Column{Text(label,color=Gold,fontSize=9.sp,fontWeight=FontWeight.Bold);Text(value,color=Cream,fontSize=18.sp,fontWeight=FontWeight.Bold)}}
+@Composable fun QuickCard(icon:String,title:String,sub:String,modifier:Modifier,action:()->Unit){
+ Card(modifier.clickable{action()},colors=CardDefaults.cardColors(containerColor=Color(0xFF0B493D)),shape=RoundedCornerShape(16.dp)){Column(Modifier.padding(14.dp)){Text(icon,fontSize=25.sp);Text(title,color=Cream,fontWeight=FontWeight.Bold);Text(sub,color=Muted,fontSize=11.sp)}}
+}
+@Composable fun CourseTile(c:Course,onClick:()->Unit){
+ Card(Modifier.fillMaxWidth().padding(vertical=4.dp).clickable{onClick()},colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(16.dp)){
+  Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically){
+   Box(Modifier.size(44.dp).background(Deep,RoundedCornerShape(13.dp)),contentAlignment=Alignment.Center){Text(c.icon,fontSize=22.sp)}
+   Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text(c.title,color=Cream,fontWeight=FontWeight.Bold);Text(c.subtitle,color=Muted,fontSize=11.sp)}
+   Text("›",color=Gold,fontSize=27.sp)
+  }
+ }
+}
+@Composable fun CourseScreen(c:Course,back:()->Unit,complete:()->Unit){
+ Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)){
+  Text("‹  KÜTÜPHANE",color=Gold,modifier=Modifier.clickable{back()})
+  Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(22.dp),modifier=Modifier.padding(vertical=16.dp)){
+   Column(Modifier.padding(20.dp)){Text(c.icon,fontSize=32.sp);Text(c.title,color=Cream,fontSize=24.sp,fontWeight=FontWeight.Bold);Text(c.subtitle,color=Muted);Text("${c.lessons.size} ders • Okuma",color=Gold,fontSize=12.sp,modifier=Modifier.padding(top=10.dp))}
+  }
+  Text("DERSLER VE OKUMA NOTLARI",color=Gold,fontWeight=FontWeight.Bold)
+  c.lessons.forEachIndexed{i,item->
+   var expanded by remember(c.title,i){mutableStateOf(i==0)}
+   Card(Modifier.fillMaxWidth().padding(vertical=5.dp),colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(15.dp)){
+    Column(Modifier.fillMaxWidth().clickable{expanded=!expanded}.padding(15.dp)){
+     Row(verticalAlignment=Alignment.CenterVertically){Text("${i+1}.",color=Gold);Spacer(Modifier.width(8.dp));Text(item.title,color=Cream,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f));Text(if(expanded)"−" else "+",color=Gold,fontSize=22.sp)}
+     if(expanded){Text(item.text,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=12.dp));Text("KAYNAK: ${item.source}",color=Gold,fontSize=11.sp,modifier=Modifier.padding(top=10.dp));TextButton(onClick=complete){Text("✓ OKUDUM · TAMAMLANDI",color=Gold)}}
+    }
    }
   }
-  if(checked) {
-   val correct=choice==q.answer
-   Text(if(correct) "✓ Tebrikler, doğru cevap!" else "Doğru cevap: ${q.options[q.answer]}",color=if(correct) Gold else Color(0xFFFFB4A9),fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp))
-   Text(q.note,color=Ivory.copy(.8f),modifier=Modifier.padding(top=6.dp))
-   Button(onClick=onNext,modifier=Modifier.fillMaxWidth().padding(top=12.dp)) { Text("SONRAKİ SORU") }
-  } else Button(onClick=onCheck,enabled=choice>=0,modifier=Modifier.fillMaxWidth().padding(top=14.dp)) { Text("CEVABI KONTROL ET") }
+  Button(onClick=back,modifier=Modifier.fillMaxWidth().padding(top=12.dp)){Text("ANA SAYFAYA DÖN")}
  }
 }
-@Composable fun ProfilePage(name:String,score:Int,onName:(String)->Unit,onBack:()->Unit) {
- var draft by remember(name) { mutableStateOf(name) }
- Column(Modifier.fillMaxSize().padding(20.dp)) {
-  Text("‹ GERİ",color=Gold,modifier=Modifier.clickable { onBack() }); Spacer(Modifier.height(25.dp))
-  Text("OYUNCU PROFİLİ",color=Gold,fontWeight=FontWeight.Bold)
-  Text("Yolculuğundaki adını belirle",color=Ivory,fontSize=22.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(vertical=18.dp))
-  OutlinedTextField(value=draft,onValueChange={draft=it},label={Text("Adın")},singleLine=true)
-  Button(onClick={onName(draft.ifBlank { "Misafir" });onBack()},modifier=Modifier.fillMaxWidth().padding(top=14.dp)) { Text("KAYDET") }
-  Text("Toplam puan: $score",color=Gold,modifier=Modifier.padding(top=24.dp))
+@Composable fun LibraryScreen(search:String,onSearch:(String)->Unit,open:(Course)->Unit,back:()->Unit){
+ Column(Modifier.fillMaxSize().padding(18.dp)){
+  Text("‹  ANA SAYFA",color=Gold,modifier=Modifier.clickable{back()})
+  Text("İlim Kütüphanesi",color=Cream,fontSize=25.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(vertical=14.dp))
+  OutlinedTextField(value=search,onValueChange=onSearch,modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text("Konu veya ders ara")})
+  Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top=10.dp)){courses.filter{it.title.contains(search,true)||it.subtitle.contains(search,true)||it.lessons.any{x->x.title.contains(search,true)}}.forEach{c->CourseTile(c){open(c)}}}
  }
 }
-@Composable fun CenterPage(title:String,subtitle:String,onBack:()->Unit) {
- val topics = listOf("Hanefî, Şâfiî, Mâlikî ve Hanbelî mezhepleri","Abdest, namaz, oruç, zekât ve hac hükümleri","Kur’an sureleri ve temel kavramlar","Hadis ve sünnet bilgisi","Peygamberler tarihi ve siyer","Sahabe hayatları","Esmaül Hüsna ve dualar","Ahlak, adap ve kul hakkı")
- Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp)) {
-  Text("‹ ANA SAYFA",color=Gold,modifier=Modifier.clickable { onBack() })
-  Text(title,color=Gold,fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=20.dp))
-  Text("Bu bölümün öğrenme başlıkları",color=Ivory,fontSize=19.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(vertical=12.dp))
-  topics.forEachIndexed { i, item -> Card(Modifier.fillMaxWidth().padding(vertical=5.dp),colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(14.dp)){Text((i+1).toString()+".  "+item,color=Ivory,modifier=Modifier.padding(15.dp))} }
-  Text("Ders metinleri ve kaynaklı soru havuzu bu alanlara sırayla eklenecek.",color=Ivory.copy(.7f),modifier=Modifier.padding(vertical=12.dp))
-  Button(onClick=onBack,modifier=Modifier.fillMaxWidth()) { Text("ANA SAYFAYA DÖN") }
+@Composable fun QuizScreen(q:Question,n:Int,score:Int,choice:Int,checked:Boolean,onChoice:(Int)->Unit,onCheck:()->Unit,next:()->Unit,back:()->Unit){
+ Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)){
+  Text("‹  ANA SAYFA",color=Gold,modifier=Modifier.clickable{back()})
+  Text("BİLGİ YARIŞMASI",color=Gold,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=22.dp))
+  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text("Soru $n / ${questions.size}",color=Muted);Text("$score puan",color=Gold)}
+  LinearProgressIndicator(progress={(n%questions.size).toFloat()/questions.size},modifier=Modifier.fillMaxWidth().padding(vertical=12.dp),color=Gold,trackColor=Green)
+  Text(q.topic.uppercase(),color=Gold,fontSize=11.sp,fontWeight=FontWeight.Bold)
+  Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(20.dp),modifier=Modifier.padding(vertical=12.dp)){Text(q.text,color=Cream,fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(20.dp))}
+  q.options.forEachIndexed{i,o->Card(Modifier.fillMaxWidth().padding(vertical=5.dp).clickable{if(!checked)onChoice(i)},colors=CardDefaults.cardColors(containerColor=if(choice==i)Gold.copy(.22f)else Green),shape=RoundedCornerShape(13.dp)){Row(Modifier.padding(16.dp)){Text("${'A'+i}",color=Gold,fontWeight=FontWeight.Bold);Spacer(Modifier.width(12.dp));Text(o,color=Cream)}}}
+  if(checked){val ok=choice==q.answer;Text(if(ok)"✓ Doğru cevap!" else "Doğru cevap: ${q.options[q.answer]}",color=if(ok)Gold else Color(0xFFFFB4A9),fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp));Text(q.note,color=Cream,modifier=Modifier.padding(top=8.dp));Text("Kaynak: ${q.source}",color=Gold,fontSize=11.sp);Button(onClick=next,modifier=Modifier.fillMaxWidth().padding(top=12.dp)){Text("SONRAKİ SORU")}}
+  else Button(onClick=onCheck,enabled=choice>=0,modifier=Modifier.fillMaxWidth().padding(top=14.dp)){Text("CEVABI KONTROL ET")}
  }
+}
+@Composable fun ProfileScreen(name:String,score:Int,done:Int,onName:(String)->Unit,back:()->Unit){
+ var draft by remember(name){mutableStateOf(name)}
+ Column(Modifier.fillMaxSize().padding(20.dp)){Text("‹ GERİ",color=Gold,modifier=Modifier.clickable{back()});Text("ÖĞRENCİ PROFİLİ",color=Gold,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=24.dp));Text("İlim yolculuğun",color=Cream,fontSize=24.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(vertical=16.dp));OutlinedTextField(value=draft,onValueChange={draft=it},label={Text("Adın")},singleLine=true);Button(onClick={onName(draft.ifBlank{"Misafir"});back()},modifier=Modifier.fillMaxWidth().padding(top=12.dp)){Text("KAYDET")};Row(Modifier.fillMaxWidth().padding(top=28.dp),horizontalArrangement=Arrangement.SpaceEvenly){Stat("TOPLAM PUAN",score.toString());Stat("TAMAMLANAN DERS",done.toString())}}
 }
