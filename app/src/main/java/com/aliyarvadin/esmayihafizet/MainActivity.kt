@@ -366,8 +366,8 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
    }
    if(maleVoice!=null){
     try {
-     engine?.voice=maleVoice
      val languageResult=engine?.setLanguage(Locale("tr","TR")) ?: TextToSpeech.LANG_NOT_SUPPORTED
+     engine?.voice=maleVoice
      voiceReady=languageResult>=TextToSpeech.LANG_AVAILABLE
      voiceWarning=if(voiceReady) "Doğrulanmış Türkçe erkek sesi hazır." else "Türkçe ses paketi kullanıma hazır değil. Kadın ses kullanılmayacak."
     } catch(_:Exception){ voiceReady=false; voiceWarning="Erkek ses başlatılamadı. Kadın ses kullanılmayacak." }
