@@ -49,7 +49,7 @@ private val questions = listOf(
  var choice by remember { mutableIntStateOf(-1) }
  var checked by remember { mutableStateOf(false) }
  MaterialTheme(colorScheme = darkColorScheme(primary=Gold, secondary=Gold, background=Dark, surface=Green, onPrimary=Dark, onSecondary=Dark, onBackground=Ivory, onSurface=Ivory)) {
-  Surface(Modifier.fillMaxSize(), color=Dark) {
+  Surface(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(), color=Dark) {
    when(page) {
     "quiz" -> QuizPage(questions[index % questions.size], index+1, score, choice, checked,
       { if(!checked) choice=it },
@@ -66,7 +66,7 @@ private val questions = listOf(
 @Composable fun HomePage(name:String, score:Int, quiz:()->Unit, profile:()->Unit, soon:()->Unit) {
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
   Row(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.SpaceBetween, verticalAlignment=Alignment.CenterVertically) {
-   Column { Text("ESMAYI HAFIZ ET", color=Gold, fontSize=13.sp, fontWeight=FontWeight.Bold, letterSpacing=2.sp); Text("İlimle güzelleşen bir yolculuk", color=Ivory.copy(.7f), fontSize=12.sp) }
+   Column { Text("BİRİLİM MEDRESE", color=Gold, fontSize=13.sp, fontWeight=FontWeight.Bold, letterSpacing=2.sp); Text("İlimle güzelleşen bir yolculuk", color=Ivory.copy(.7f), fontSize=12.sp) }
    Text("✦", color=Gold, fontSize=32.sp)
   }
   Spacer(Modifier.height(26.dp))
@@ -74,8 +74,8 @@ private val questions = listOf(
    Column(Modifier.fillMaxWidth().padding(22.dp)) {
     Text("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", color=Gold, fontSize=23.sp)
     Spacer(Modifier.height(14.dp))
-    Text("Esma’nın yolculuğuna hoş geldin", color=Ivory, fontSize=23.sp, fontWeight=FontWeight.Bold)
-    Text("Her gün biraz daha öğren, ezberle ve ilerle.", color=Ivory.copy(.75f), modifier=Modifier.padding(top=8.dp))
+    Text("İlim yolculuğuna hoş geldin", color=Ivory, fontSize=23.sp, fontWeight=FontWeight.Bold)
+    Text("Oku, anla, öğren ve hayatına taşı.", color=Ivory.copy(.75f), modifier=Modifier.padding(top=8.dp))
     Spacer(Modifier.height(18.dp))
     Row(horizontalArrangement=Arrangement.spacedBy(9.dp)) { Pill("PUAN",score.toString()); Pill("SERİ","0 gün"); Pill("SEVİYE","1") }
    }
@@ -87,7 +87,16 @@ private val questions = listOf(
   Tile("🌙","Hafızlık Odası","Sureleri ve ayetleri ezberle",soon)
   Tile("🕌","30 Cüz Yolculuğu","Hafızlık haritanda ilerle",soon)
   Tile("🌿","Maneviyat Bahçesi","Günlük dua ve güzel alışkanlıklar",soon)
-  Tile("🏅","Başarılar Sarayı","Rozetlerini ve gelişimini gör",soon)
+  Tile("🏅","Başarılarım","Rozetlerini ve gelişimini gör",soon)
+  Tile("⚖️","Mezhepler ve Fıkıh","Hanefî, Şâfiî, Mâlikî ve Hanbelî hükümleri",soon)
+  Tile("🕌","İbadet Rehberi","Abdest, namaz, oruç, zekât ve hac",soon)
+  Tile("📜","Hadis ve Sünnet","Hadis kavramları ve güzel ahlak",soon)
+  Tile("🌙","Peygamberler Tarihi","Peygamberlerin hayatı ve kıssalar",soon)
+  Tile("🏛️","Siyer ve İslam Tarihi","Asr-ı saadet ve İslam medeniyeti",soon)
+  Tile("🤝","Sahabe","Örnek şahsiyetler ve hayatları",soon)
+  Tile("✨","Esmaül Hüsna","Allah’ın güzel isimleri",soon)
+  Tile("🤲","Dua ve Sureler","Okunuş, anlam ve tekrar",soon)
+  Tile("🌿","Ahlak ve Adap","Kul hakkı ve günlük hayat",soon)
   OutlinedButton(onClick=profile, modifier=Modifier.fillMaxWidth().padding(top=12.dp), colors=ButtonDefaults.outlinedButtonColors(contentColor=Gold)) { Text("PROFİLİM · $name") }
   Text("İlim, sabır ve güzel niyetle…", color=Gold.copy(.75f), modifier=Modifier.align(Alignment.CenterHorizontally).padding(top=18.dp))
  }
