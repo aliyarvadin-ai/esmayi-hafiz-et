@@ -2,6 +2,7 @@ package com.aliyarvadin.esmayihafizet
 
 import android.os.Bundle
 import android.media.AudioManager
+import android.media.MediaPlayer
 import android.media.ToneGenerator
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
@@ -513,7 +514,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
 }
 
 data class QuranSurah(val number:Int,val name:String,val englishName:String,val ayahCount:Int,val revelation:String)
-data class QuranAyah(val number:Int,val arabic:String,val translation:String)
+data class QuranAyah(val number:Int,val arabic:String,val translation:String,val audioUrl:String)
 private fun fetchJson(url:String):JSONObject{
  val connection=URL(url).openConnection() as HttpURLConnection
  connection.connectTimeout=15000;connection.readTimeout=20000;connection.requestMethod="GET"
@@ -530,11 +531,12 @@ private suspend fun fetchSurahList(): List<QuranSurah> {
 }
 private suspend fun fetchSurahAyahs(number: Int): List<QuranAyah> {
  return withContext(Dispatchers.IO) {
-  val data = fetchJson("https://api.alquran.cloud/v1/surah/$number/editions/quran-uthmani,tr.diyanet").getJSONArray("data")
+  val data = fetchJson("https://api.alquran.cloud/v1/surah/$number/editions/quran-uthmani,tr.diyanet,ar.alafasy").getJSONArray("data")
   val arabic = data.getJSONObject(0).getJSONArray("ayahs")
   val turkish = data.getJSONObject(1).getJSONArray("ayahs")
+  val recitation = data.getJSONObject(2).getJSONArray("ayahs")
   (0 until arabic.length()).map { i ->
-   QuranAyah(arabic.getJSONObject(i).getInt("numberInSurah"), arabic.getJSONObject(i).getString("text"), turkish.getJSONObject(i).getString("text"))
+   QuranAyah(arabic.getJSONObject(i).getInt("numberInSurah"), arabic.getJSONObject(i).getString("text"), turkish.getJSONObject(i).getString("text"), recitation.getJSONObject(i).optString("audio"))
   }
  }
 }
@@ -545,6 +547,29 @@ private suspend fun fetchSurahAyahs(number: Int): List<QuranAyah> {
  var search by remember { mutableStateOf("") }
  var loading by remember { mutableStateOf(false) }
  var error by remember { mutableStateOf("") }
+ var audioPlayer by remember { mutableStateOf<MediaPlayer?>(null) }
+ var activeAyah by remember { mutableIntStateOf(0) }
+ var audioLoading by remember { mutableStateOf(false) }
+ var audioPlaying by remember { mutableStateOf(false) }
+ var audioPaused by remember { mutableStateOf(false) }
+ fun stopRecitation(){
+  try{audioPlayer?.stop()}catch(_:Exception){}
+  audioPlayer?.release();audioPlayer=null;audioLoading=false;audioPlaying=false;audioPaused=false;activeAyah=0
+ }
+ fun playRecitation(ayah:QuranAyah){
+  stopRecitation()
+  if(ayah.audioUrl.isBlank()) return
+  val player=MediaPlayer()
+  audioPlayer=player;activeAyah=ayah.number;audioLoading=true
+  try{
+   player.setDataSource(ayah.audioUrl)
+   player.setOnPreparedListener{it.start();audioLoading=false;audioPlaying=true;audioPaused=false}
+   player.setOnCompletionListener{it.release();if(audioPlayer===it)audioPlayer=null;audioLoading=false;audioPlaying=false;audioPaused=false}
+   player.setOnErrorListener{mp,_,_->mp.release();audioPlayer=null;audioLoading=false;audioPlaying=false;audioPaused=false;true}
+   player.prepareAsync()
+  }catch(_:Exception){player.release();audioPlayer=null;audioLoading=false;audioPlaying=false;audioPaused=false}
+ }
+ DisposableEffect(Unit){onDispose{audioPlayer?.release()}}
  LaunchedEffect(Unit){
   loading=true;error=""
   try{surahs=fetchSurahList();if(surahs.size!=114) error="Sure listesi eksik geldi; bağlantıyı yenileyin."}
@@ -562,7 +587,7 @@ private suspend fun fetchSurahAyahs(number: Int): List<QuranAyah> {
  }
  Column(Modifier.fillMaxSize().background(Deep).padding(18.dp)){
   Row(verticalAlignment=Alignment.CenterVertically){
-   Text(if(selected==null)"‹  ANA SAYFA" else "‹  SURE LİSTESİ",color=Gold,modifier=Modifier.clickable{if(selected!=null){selected=null;ayahs=emptyList()}else back()})
+   Text(if(selected==null)"‹  ANA SAYFA" else "‹  SURE LİSTESİ",color=Gold,modifier=Modifier.clickable{stopRecitation();if(selected!=null){selected=null;ayahs=emptyList()}else back()})
    Spacer(Modifier.weight(1f))
    Text("KUR’AN-I KERİM",color=Gold,fontSize=11.sp,fontWeight=FontWeight.Bold)
   }
@@ -597,11 +622,20 @@ private suspend fun fetchSurahAyahs(number: Int): List<QuranAyah> {
        Text(ayah.arabic,color=Cream,fontSize=25.sp,lineHeight=43.sp,textAlign=androidx.compose.ui.text.style.TextAlign.End,modifier=Modifier.fillMaxWidth().padding(top=10.dp))
        Divider(color=Gold.copy(alpha=.3f),modifier=Modifier.padding(vertical=12.dp))
        Text(ayah.translation,color=Cream,fontSize=15.sp,lineHeight=24.sp)
+       Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.padding(top=8.dp)){
+        TextButton(onClick={playRecitation(ayah)}){Text("▶ TİLAVET",color=Gold)}
+        if(activeAyah==ayah.number){
+         if(audioLoading) Text("Yükleniyor…",color=Muted,fontSize=11.sp)
+         if(audioPlaying) TextButton(onClick={audioPlayer?.pause();audioPlaying=false;audioPaused=true}){Text("Ⅱ DURAKLAT",color=Gold)}
+         if(audioPaused) TextButton(onClick={audioPlayer?.start();audioPlaying=true;audioPaused=false}){Text("▶ DEVAM",color=Gold)}
+         if(audioPlaying||audioPaused||audioLoading) TextButton(onClick={stopRecitation}){Text("■ DURDUR",color=Gold)}
+        }
+       }
       }
      }
     }
    }
-   Text("Arapça metin: Quran Uthmani • Türkçe meal: Diyanet İşleri (tr.diyanet). Çevrimiçi kaynak kullanılır.",color=Muted,fontSize=10.sp,modifier=Modifier.padding(top=8.dp))
+   Text("Arapça metin: Quran Uthmani • Türkçe meal: Diyanet İşleri • Tilavet: Mishary Rashid Alafasy. Çevrimiçi kaynak kullanılır.",color=Muted,fontSize=10.sp,modifier=Modifier.padding(top=8.dp))
   }
  }
 }
