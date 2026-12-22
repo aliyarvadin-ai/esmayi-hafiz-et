@@ -286,18 +286,28 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
  var isSpeaking by remember { mutableStateOf(false) }
  var isPaused by remember { mutableStateOf(false) }
  var currentChunk by remember { mutableIntStateOf(0) }
+ var chunks by remember { mutableStateOf(emptyList<String>()) }
+ val engineHolder=remember { arrayOfNulls<TextToSpeech>(1) }
  val tts=remember { TextToSpeech(context) { status ->
   if(status==TextToSpeech.SUCCESS){
-   val maleVoice=ttsSafeVoices(context).firstOrNull()
+   val engine=engineHolder[0]
+   val maleVoice=engine?.voices.orEmpty().firstOrNull { v ->
+    v.locale.language=="tr" && Regex("(^|[^a-z])(male|erkek)([^a-z]|$)",RegexOption.IGNORE_CASE).containsMatchIn(v.name)
+   }
    if(maleVoice!=null){
-    try { /* Voice is applied after initialization below. */ voiceReady=true; voiceWarning="Doğrulanmış Türkçe erkek sesi hazır." }
-    catch(_:Exception){ voiceReady=false; voiceWarning="Erkek ses başlatılamadı. Kadın ses kullanılmayacak." }
+    try {
+     engine?.voice=maleVoice
+     val languageResult=engine?.setLanguage(Locale("tr","TR")) ?: TextToSpeech.LANG_NOT_SUPPORTED
+     voiceReady=languageResult>=TextToSpeech.LANG_AVAILABLE
+     voiceWarning=if(voiceReady) "Doğrulanmış Türkçe erkek sesi hazır." else "Türkçe ses paketi kullanıma hazır değil. Kadın ses kullanılmayacak."
+    } catch(_:Exception){ voiceReady=false; voiceWarning="Erkek ses başlatılamadı. Kadın ses kullanılmayacak." }
    } else { voiceReady=false; voiceWarning="Bu cihazda adı erkek sesi olarak doğrulanabilen Türkçe TTS sesi bulunamadı. Kadın ses kullanılmayacak." }
   } else { voiceReady=false; voiceWarning="Metin okuma motoru başlatılamadı." }
  } }
+ engineHolder[0]=tts
  val lessonItems=if(c.title=="Esmaül Hüsna") asmaNames.map{Lesson(it.name,it.meaning+" Bu ismi öğrenirken anlamını, Kur’an’daki kullanımını ve kulun hayatına yansıyan ahlaki yönünü birlikte düşün.", "Esmaül Hüsna kaynakları; Kur’an ayetleri ve klasik şerhler")} else c.lessons
  var activeText by remember { mutableStateOf("") }
- val chunks=remember(activeText){activeText.split(Regex("(?<=[.!?؟])\\s+")).filter{it.isNotBlank()}}
+
  fun speakFrom(index:Int){
   if(!voiceReady || index>=chunks.size) return
   isSpeaking=true; isPaused=false
@@ -340,8 +350,8 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
       if(activeText=="${item.title}. ${item.text}"){
        Text(voiceWarning,color=Muted,fontSize=11.sp,modifier=Modifier.padding(top=8.dp))
        Row(verticalAlignment=Alignment.CenterVertically){
-        TextButton(enabled=voiceReady&&!isSpeaking&&!isPaused,onClick={activeText="${item.title}. ${item.text}";currentChunk=0;speakFrom(0)}){Text("▶ DİNLE",color=Gold)}
-        TextButton(enabled=isSpeaking,onClick={tts::stop;isSpeaking=false;isPaused=true}){Text("Ⅱ DURAKLAT",color=Gold)}
+        TextButton(enabled=voiceReady&&!isSpeaking&&!isPaused,onClick={activeText="${item.title}. ${item.text}";chunks=activeText.split(Regex("(?<=[.!?؟])\\\\s+")).filter{it.isNotBlank()};currentChunk=0;speakFrom(0)}){Text("▶ DİNLE",color=Gold)}
+        TextButton(enabled=isSpeaking,onClick={tts.stop();isSpeaking=false;isPaused=true}){Text("Ⅱ DURAKLAT",color=Gold)}
         TextButton(enabled=isPaused&&voiceReady,onClick={speakFrom(currentChunk)}){Text("▶ DEVAM",color=Gold)}
         TextButton(enabled=isSpeaking||isPaused,onClick={tts.stop();isSpeaking=false;isPaused=false;currentChunk=0}){Text("■ DURDUR",color=Gold)}
        }
@@ -349,6 +359,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
        TextButton(onClick={
         tts.stop();isSpeaking=false;isPaused=false;currentChunk=0
         activeText="${item.title}. ${item.text}"
+        chunks=activeText.split(Regex("(?<=[.!?؟])\\\\s+")).filter{it.isNotBlank()}
         if(voiceReady) speakFrom(0)
        }){Text("🔊 DİNLE",color=Gold)}
        Text(voiceWarning,color=Muted,fontSize=10.sp)
@@ -360,15 +371,6 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
   }
   Button(onClick={tts.stop();back()},modifier=Modifier.fillMaxWidth().padding(top=12.dp)){Text("ANA SAYFAYA DÖN")}
  }
-}
-private fun ttsSafeVoices(context:Context):List<android.speech.tts.Voice>{
- // Deliberately require an explicit male marker. Never silently fall back to a female/default voice.
- val engine=TextToSpeech(context){}
- return try {
-  engine.voices.orEmpty().filter { v ->
-   v.locale.language=="tr" && Regex("(^|[^a-z])(male|erkek)([^a-z]|$)",RegexOption.IGNORE_CASE).containsMatchIn(v.name)
-  }.also { engine.shutdown() }
- } catch(_:Exception){ engine.shutdown(); emptyList() }
 }
 @Composable fun LibraryScreen(search:String,onSearch:(String)->Unit,open:(Course)->Unit,back:()->Unit){
  Column(Modifier.fillMaxSize().padding(18.dp)){
