@@ -86,32 +86,11 @@ private val courses=listOf(
   l("Fetva ve soru sorma adabı","Fetva, dinî bir mesele hakkında ehil merciin açıklamasıdır. Soru sorarken olayın şartları eksiksiz anlatılmalı; farklı mezheplerin hükümleri birbirine karıştırılmamalıdır.","Fetva usulü ve ilmihal kaynakları")
  )),
  Course("🕌","İbadet Rehberi","Abdest, gusül, 32 farz, namaz ve ibadetlerin adım adım öğretimi",ibadetLessons()),
- Course("🌙","Peygamberler Tarihi","Kur’an’da adı geçen peygamberler ve kıssalar",listOf(
-  l("Peygamberlik","Peygamberler Allah’ın mesajını insanlara bildirmekle görevlendirilen elçilerdir. Kur’an kıssaları tevhid, sabır, adalet ve ibret bilinci kazandırır.","Bakara 2:136; Enbiyâ 21:25"),
-  l("Hz. Âdem","Kur’an’da Hz. Âdem’in yaratılışı, kendisine isimlerin öğretilmesi, imtihanı ve tövbesi anlatılır. Kıssa, hata karşısında pişmanlık ve Allah’a yönelişi öğretir.","Bakara 2:30-39"),
-  l("Hz. Nuh","Hz. Nuh kavmini uzun süre Allah’a kulluğa çağırmış, sabır ve kararlılığın örneği olmuştur.","Hûd 11:25-49"),
-  l("Hz. İbrahim","Tevhid mücadelesi, teslimiyeti ve Kâbe’nin inşasındaki rolüyle anılır. Kur’an onu hanif ve Allah’a yönelen bir örnek olarak tanıtır.","Bakara 2:124-129"),
-  l("Hz. Musa ve Hz. İsa","Hz. Musa’nın Firavun karşısındaki mücadelesi ve Hz. İsa’nın mucizeleri Kur’an’da anlatılır. Her ikisi de Allah’ın elçileridir.","Kasas 28; Âl-i İmrân 3:45-55")
- )),
- Course("🏛️","Siyer ve İslam Tarihi","Hz. Muhammed’in hayatı ve İslam tarihi",listOf(
-  l("Mekke dönemi","Peygamberliğin başlamasından hicrete kadar geçen dönemdir. Tevhid çağrısı, ilk Müslümanlar, baskılar ve Habeşistan hicreti bu dönemin konularıdır.","İbn Hişâm, es-Sîre"),
-  l("Hicret ve Medine","Hicret Mekke’den Medine’ye göçtür. Medine’de kardeşlik, toplumsal düzen ve farklı topluluklarla ilişkiler siyerin temel konularındandır.","İbn Hişâm; Medine Vesikası"),
-  l("Hudeybiye","Hudeybiye Antlaşması barış ortamı ve tebliğ imkânı oluşturmuştur. Olay, uzun vadeli sonuçlarıyla siyerin önemli dönüm noktalarındandır.","İbn Hişâm; Buhârî, Megâzî"),
-  l("Veda Hutbesi","Veda Hutbesi rivayetleri can, mal ve onurun dokunulmazlığı, emanet, aile sorumluluğu ve kardeşlik ilkelerini içerir. Farklı rivayet lafızlarına dikkat edilmelidir.","Hadis ve siyer kaynakları")
- )),
- Course("🤝","Sahabe Hayatı","İlk Müslümanlar ve örnek şahsiyetler",listOf(
-  l("Sahabe kimdir?","Sahabe, Hz. Peygamber’e iman ederek onu görmüş ve Müslüman olarak vefat etmiş kimseler için kullanılan terimdir. Kur’an’ın anlaşılması ve sünnetin aktarılmasında önemli yere sahiptir.","Hadis ve siyer usulü"),
-  l("Hz. Ebû Bekir","İlk halifedir ve Hz. Peygamber’in yakın dostudur. Hicret yol arkadaşlığı ve Kur’an’ın mushaf hâline getirilmesi sürecindeki rolüyle tanınır.","Taberî, Târîh"),
-  l("Hz. Ömer","İkinci halifedir. Yönetim, adalet ve kamu düzeni alanındaki uygulamaları İslam tarihi kaynaklarında geniş yer tutar.","Taberî; İbn Sa‘d"),
-  l("Hz. Osman ve Hz. Ali","Hz. Osman döneminde mushaf nüshalarının çoğaltılması önemli bir gelişmedir. Hz. Ali ilmi, cesareti ve halifeliğiyle tanınır.","Buhârî, Fedâilü’l-Kur’ân; tarih kaynakları"),
-  l("Bilâl-i Habeşî","İnancı uğruna gördüğü eziyetlere sabretmesi ve ilk müezzinlerden olmasıyla tanınır. Hayatı sebat ve teslimiyet örneğidir.","Siyer ve tabakât kaynakları")
- )),
- Course("🤲","Dua ve Sureler","Günlük dualar, kısa sureler ve anlamları",listOf(
-  l("Dua adabı","Dua, kulun Allah’a yönelip ihtiyaçlarını O’na arz etmesidir. Samimiyet, hamd, salavat, helal lokma ve güzel beklenti dua adabında zikredilir.","Bakara 2:186; Mü’min 40:60"),
-  l("Rabbenâ âtinâ","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ — Rabbimiz, bize dünyada da ahirette de iyilik ver ve bizi ateş azabından koru.","Bakara 2:201"),
-  l("İhlâs Suresi","İhlâs suresi Allah’ın birliğini ve hiçbir şeye muhtaç olmadığını bildirir. Tevhid inancının özlü ifadelerindendir.","İhlâs 112:1-4"),
-  l("Felak ve Nâs","Felak ve Nâs sureleri kötülüklerden ve vesveseden Allah’a sığınmayı öğretir.","Felak 113; Nâs 114")
- )),
+ Course("🌙","Peygamberler Tarihi","Kur’an’da adı geçen peygamberlerin hayatları ve kıssaları",peygamberHayatlari()),
+ Course("🏛️","Siyer: Hz. Muhammed’in Hayatı","Mekke ve Medine dönemleri, hicret, mücadele ve örnek ahlak",siyerHayati()),
+ Course("🤝","Sahabe Hayatları","Öncü sahabilerin biyografileri, hizmetleri ve tarihî rolleri",sahabeHayatlari()),
+ Course("🤲","Günlük Dualar","Arapça metin, okunuş, meal ve kaynaklarıyla günlük dualar",gunlukDualar()),
+ Course("📿","Günlük Virdler","Sabah-akşam zikirleri, tesbihat ve kaynaklı günlük virdler",gunlukVirdler()),
  Course("🌿","Ahlak ve Adap","Güzel ahlak, kul hakkı ve günlük hayat",listOf(
   l("Doğruluk","Doğruluk söz ve davranışta gerçeğe bağlı kalmaktır. Güvenilirlik, insanların haklarını korumayı ve emanete riayet etmeyi gerektirir.","Tevbe 9:119; Ahzâb 33:70"),
   l("Kul hakkı","Kul hakkı, başka insanların maddi veya manevi haklarını ihlal etmektir. Haksızlık yapan kişi tövbenin yanında mümkünse hakkı iade etmeli ve helallik istemelidir.","Nisâ 4:29; Müslim, Birr 58"),
