@@ -319,7 +319,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
       Text(item.text,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=12.dp))
       Text("KAYNAK: ${item.source}",color=Gold,fontSize=11.sp,modifier=Modifier.padding(top=10.dp))
       Row(verticalAlignment=Alignment.CenterVertically){
-       TextButton(enabled=maleVoiceAvailable,onClick={activeText="${item.title}. ${item.text}";chunks=activeText.split(Regex("(?<=[.!?])\\s+").toRegex()).filter{it.isNotBlank()};chunkIndex=0;isPaused=false;isPlaying=true;tts.speak(chunks.firstOrNull().orEmpty(),TextToSpeech.QUEUE_FLUSH,null,"lesson_chunk_0")}){Text("▶ DİNLE",color=Gold)}
+       TextButton(enabled=maleVoiceAvailable,onClick={activeText="${item.title}. ${item.text}";chunks=activeText.split(Regex("(?<=[.!?])\\s+")).filter{it.isNotBlank()};chunkIndex=0;isPaused=false;isPlaying=true;tts.speak(chunks.firstOrNull().orEmpty(),TextToSpeech.QUEUE_FLUSH,null,"lesson_chunk_0")}){Text("▶ DİNLE",color=Gold)}
        TextButton(enabled=isPlaying,onClick={tts.stop();isPlaying=false;isPaused=true}){Text("Ⅱ DURAKLAT",color=Gold)}
        TextButton(enabled=isPaused&&maleVoiceAvailable,onClick={isPlaying=true;isPaused=false;tts.speak(chunks.getOrNull(chunkIndex).orEmpty(),TextToSpeech.QUEUE_FLUSH,null,"lesson_chunk_$chunkIndex")}){Text("▶ DEVAM",color=Gold)}
        TextButton(enabled=isPlaying||isPaused,onClick={tts.stop();isPlaying=false;isPaused=false;chunkIndex=0;chunks= emptyList()}){Text("■ DURDUR",color=Gold)}
