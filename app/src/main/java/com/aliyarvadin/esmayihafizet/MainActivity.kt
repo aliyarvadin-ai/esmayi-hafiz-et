@@ -171,21 +171,24 @@ private val allQuestions = questions + asmaQuestions
 
 
 @Composable fun BirIlimApp(){
+ val context=LocalContext.current
+ val prefs=remember{context.getSharedPreferences("birilim_progress",Context.MODE_PRIVATE)}
  var page by remember{mutableStateOf("home")}
  var selected by remember{mutableStateOf(courses.first())}
  var search by remember{mutableStateOf("")}
- var name by remember{mutableStateOf("Misafir")}
- var score by remember{mutableIntStateOf(0)}
+ var name by remember{mutableStateOf(prefs.getString("student_name","Misafir") ?: "Misafir")}
+ var score by remember{mutableIntStateOf(prefs.getInt("score",0))}
  var qi by remember{mutableIntStateOf(0)}
  var choice by remember{mutableIntStateOf(-1)}
  var checked by remember{mutableStateOf(false)}
- var completed by remember{mutableIntStateOf(0)}
+ var completed by remember{mutableIntStateOf(prefs.getInt("completed",0))}
+ LaunchedEffect(name,score,completed){prefs.edit().putString("student_name",name).putInt("score",score).putInt("completed",completed).apply()}
  MaterialTheme(colorScheme=darkColorScheme(primary=Gold,secondary=Gold,background=Deep,surface=Green,onPrimary=Deep,onBackground=Cream,onSurface=Cream)){
   Surface(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),color=Deep){
    when(page){
     "course"->CourseScreen(selected,{page="home"},{completed++})
     "library"->LibraryScreen(search,{search=it},{selected=it;page="course"},{page="home"})
-    "quiz"->QuizScreen(allQuestions[qi%allQuestions.size],qi+1,score,choice,checked,{choice=it},{if(!checked&&choice>=0){checked=true;if(choice==questions[qi%questions.size].answer)score+=10}},{qi++;choice=-1;checked=false},{page="home"})
+    "quiz"->QuizScreen(allQuestions[qi%allQuestions.size],qi+1,score,choice,checked,{choice=it},{if(!checked&&choice>=0){checked=true;if(choice==allQuestions[qi%allQuestions.size].answer)score+=10}},{qi++;choice=-1;checked=false},{page="home"})
     "profile"->ProfileScreen(name,score,completed,{name=it},{page="home"})
     else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"})
    }
@@ -290,7 +293,7 @@ private val allQuestions = questions + asmaQuestions
   Text("‹  ANA SAYFA",color=Gold,modifier=Modifier.clickable{back()})
   Text("İlim Kütüphanesi",color=Cream,fontSize=25.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(vertical=14.dp))
   OutlinedTextField(value=search,onValueChange=onSearch,modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text("Konu veya ders ara")})
-  Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top=10.dp)){courses.filter{it.title.contains(search,true)||it.subtitle.contains(search,true)||it.lessons.any{x->x.title.contains(search,true)}}.forEach{c->CourseTile(c){open(c)}}}
+  Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top=10.dp)){courses.filter{it.title.contains(search,true)||it.subtitle.contains(search,true)||it.lessons.any{x->x.title.contains(search,true)}||(it.title=="Esmaül Hüsna"&&asmaNames.any{x->x.name.contains(search,true)||x.meaning.contains(search,true)})}.forEach{c->CourseTile(c){open(c)}}}
  }
 }
 @Composable fun QuizScreen(q:Question,n:Int,score:Int,choice:Int,checked:Boolean,onChoice:(Int)->Unit,onCheck:()->Unit,next:()->Unit,back:()->Unit){
