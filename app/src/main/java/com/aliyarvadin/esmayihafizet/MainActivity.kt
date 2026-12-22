@@ -204,12 +204,13 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
     "quiz"->QuizScreen(allQuestions[qi%allQuestions.size],qi+1,score,choice,checked,{choice=it},{if(!checked&&choice>=0){checked=true;if(choice==allQuestions[qi%allQuestions.size].answer)score+=10}},{qi++;choice=-1;checked=false},{page="home"})
     "profile"->ProfileScreen(name,score,completed,{name=it},{page="home"})
     "about"->AboutScreen({page="home"})
-    else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"},{page="about"})
+    "quran"->QuranReaderScreen({page="home"})
+    else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"},{page="about"},{page="quran"})
    }
   }
  }
 }
-@Composable fun HomeScreen(name:String,score:Int,done:Int,open:(Course)->Unit,quiz:()->Unit,library:()->Unit,profile:()->Unit,about:()->Unit){
+@Composable fun HomeScreen(name:String,score:Int,done:Int,open:(Course)->Unit,quiz:()->Unit,library:()->Unit,profile:()->Unit,about:()->Unit,quran:()->Unit){
  Column(Modifier.fillMaxSize().background(Deep)){
   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal=18.dp)){
    Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=18.dp),verticalAlignment=Alignment.CenterVertically){
@@ -241,6 +242,9 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
    Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
     QuickCard("✧","Bilgini sına","Soru-cevap",Modifier.weight(1f),quiz)
     QuickCard("⌕","Kütüphaneyi aç","Konulara göz at",Modifier.weight(1f),library)
+   }
+   Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF29271F)),shape=RoundedCornerShape(18.dp),modifier=Modifier.fillMaxWidth().padding(top=10.dp).clickable{quran()}){
+    Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically){Text("۞",color=Gold,fontSize=28.sp);Column(Modifier.weight(1f).padding(start=12.dp)){Text("Kur’an-ı Kerim’i oku",color=Cream,fontWeight=FontWeight.Bold);Text("114 sure • Arapça metin ve Türkçe meal",color=Muted,fontSize=11.sp)};Text("›",color=Gold,fontSize=25.sp)}
    }
    Row(Modifier.fillMaxWidth().padding(top=24.dp,bottom=10.dp),verticalAlignment=Alignment.CenterVertically){Text("İLİM YOLCULUĞU",color=Gold,fontWeight=FontWeight.Bold,fontSize=12.sp,letterSpacing=1.3.sp,modifier=Modifier.weight(1f));Text("${courses.size} bölüm",color=Muted,fontSize=11.sp)}
    courses.forEach{c->CourseTile(c){open(c)}}
