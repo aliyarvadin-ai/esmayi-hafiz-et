@@ -90,6 +90,7 @@ private val courses=listOf(
   l("Fetva ve soru sorma adabı","Fetva, dinî bir mesele hakkında ehil merciin açıklamasıdır. Soru sorarken olayın şartları eksiksiz anlatılmalı; farklı mezheplerin hükümleri birbirine karıştırılmamalıdır.","Fetva usulü ve ilmihal kaynakları")
  )),
  Course("۞","İbadet Rehberi","Abdest, gusül, 32 farz, namaz ve ibadetlerin adım adım öğretimi",ibadetLessons()),
+ Course("✥","32 ve 52 Farz","Temel farzlar, tarihî tasnifler ve kaynak karşılaştırması",farzDersleri()),
  Course("☾","Peygamberler Tarihi","Kur’an’da adı geçen peygamberlerin hayatları ve kıssaları",peygamberHayatlari()),
  Course("⌂","Siyer: Hz. Muhammed’in Hayatı","Mekke ve Medine dönemleri, hicret, mücadele ve örnek ahlak",siyerHayati()),
  Course("◇","Sahabe Hayatları","Öncü sahabilerin biyografileri, hizmetleri ve tarihî rolleri",sahabeHayatlari()),
