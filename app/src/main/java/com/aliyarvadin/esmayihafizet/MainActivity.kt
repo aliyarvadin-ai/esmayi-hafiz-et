@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.content.Context
 import java.util.Locale
 import androidx.activity.ComponentActivity
@@ -27,11 +28,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Green=Color(0xFF075443)
-private val Deep=Color(0xFF062F28)
-private val Gold=Color(0xFFE2BC69)
-private val Cream=Color(0xFFF7F1E5)
-private val Muted=Color(0xFFB9C9C0)
+private val Green=Color(0xFF202923)
+private val Deep=Color(0xFF111714)
+private val Gold=Color(0xFFC5A46D)
+private val Cream=Color(0xFFF1EBDD)
+private val Muted=Color(0xFFB5B4A9)
 
 class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState)
@@ -208,12 +209,13 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
     "library"->LibraryScreen(search,{search=it},{selected=it;page="course"},{page="home"})
     "quiz"->QuizScreen(allQuestions[qi%allQuestions.size],qi+1,score,choice,checked,{choice=it},{if(!checked&&choice>=0){checked=true;if(choice==allQuestions[qi%allQuestions.size].answer)score+=10}},{qi++;choice=-1;checked=false},{page="home"})
     "profile"->ProfileScreen(name,score,completed,{name=it},{page="home"})
-    else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"})
+    "about"->AboutScreen({page="home"})
+    else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"},{page="about"})
    }
   }
  }
 }
-@Composable fun HomeScreen(name:String,score:Int,done:Int,open:(Course)->Unit,quiz:()->Unit,library:()->Unit,profile:()->Unit){
+@Composable fun HomeScreen(name:String,score:Int,done:Int,open:(Course)->Unit,quiz:()->Unit,library:()->Unit,profile:()->Unit,about:()->Unit){
  Column(Modifier.fillMaxSize().background(Deep)){
   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal=18.dp)){
    Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=18.dp),verticalAlignment=Alignment.CenterVertically){
@@ -248,8 +250,11 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
    }
    Row(Modifier.fillMaxWidth().padding(top=24.dp,bottom=10.dp),verticalAlignment=Alignment.CenterVertically){Text("İLİM YOLCULUĞU",color=Gold,fontWeight=FontWeight.Bold,fontSize=12.sp,letterSpacing=1.3.sp,modifier=Modifier.weight(1f));Text("${courses.size} bölüm",color=Muted,fontSize=11.sp)}
    courses.forEach{c->CourseTile(c){open(c)}}
-   Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(18.dp),modifier=Modifier.fillMaxWidth().padding(top=10.dp,bottom=18.dp).clickable{profile()}){
+   Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(18.dp),modifier=Modifier.fillMaxWidth().padding(top=10.dp).clickable{profile()}){
     Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically){Text("♙",color=Gold,fontSize=26.sp);Column(Modifier.weight(1f).padding(start=12.dp)){Text("Öğrenci profilin",color=Cream,fontWeight=FontWeight.Bold);Text("İlerlemeni ve puanlarını görüntüle",color=Muted,fontSize=11.sp)};Text("›",color=Gold,fontSize=25.sp)}
+   }
+   Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF29271F)),shape=RoundedCornerShape(18.dp),modifier=Modifier.fillMaxWidth().padding(top=8.dp,bottom=18.dp).clickable{about()}){
+    Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically){Text("✦",color=Gold,fontSize=24.sp);Column(Modifier.weight(1f).padding(start=12.dp)){Text("Hakkımızda",color=Cream,fontWeight=FontWeight.Bold);Text("Birİlim Medrese ve geliştirme bilgileri",color=Muted,fontSize=11.sp)};Text("›",color=Gold,fontSize=25.sp)}
    }
   }
   Row(Modifier.fillMaxWidth().background(Color(0xFF041F1B)).padding(horizontal=8.dp, vertical=10.dp),horizontalArrangement=Arrangement.SpaceEvenly,verticalAlignment=Alignment.CenterVertically){
@@ -278,8 +283,32 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
 }
 @Composable fun CourseScreen(c:Course,back:()->Unit,complete:()->Unit){
  val context=LocalContext.current
- val tts=remember{TextToSpeech(context){}}
+ var engineReady by remember{mutableStateOf(false)}
+ var maleVoiceAvailable by remember{mutableStateOf(false)}
+ var activeText by remember{mutableStateOf("")}
+ var chunks by remember{mutableStateOf(emptyList<String>())}
+ var chunkIndex by remember{mutableIntStateOf(0)}
+ var isPaused by remember{mutableStateOf(false)}
+ var isPlaying by remember{mutableStateOf(false)}
+ val tts=remember{TextToSpeech(context){status->engineReady=status==TextToSpeech.SUCCESS}}
+ LaunchedEffect(engineReady){
+  if(engineReady){
+   val male=tts.voices?.firstOrNull{it.locale.language=="tr" && (it.name.contains("male",true)||it.name.contains("erkek",true))}
+   if(male!=null){tts.voice=male;maleVoiceAvailable=true}else{maleVoiceAvailable=false}
+  }
+ }
  DisposableEffect(tts){onDispose{tts.stop();tts.shutdown()}}
+ tts.setOnUtteranceProgressListener(object:UtteranceProgressListener(){
+  override fun onStart(utteranceId:String?) { }
+  override fun onError(utteranceId:String?) { isPlaying=false }
+  override fun onDone(utteranceId:String?) {
+   if(utteranceId?.startsWith("lesson_chunk_")==true){
+    val next=chunkIndex+1
+    if(next<chunks.size){chunkIndex=next;tts.speak(chunks[next],TextToSpeech.QUEUE_FLUSH,null,"lesson_chunk_$next")}
+    else{isPlaying=false;isPaused=false;chunkIndex=0}
+   }
+  }
+ })
  val lessonItems=if(c.title=="Esmaül Hüsna") asmaNames.map{Lesson(it.name,it.meaning+" Bu ismi öğrenirken anlamını, Kur’an’daki kullanımını ve kulun hayatına yansıyan ahlaki yönünü birlikte düşün.", "Esmaül Hüsna kaynakları; Kur’an ayetleri ve klasik şerhler")} else c.lessons
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)){
   Text("‹  KÜTÜPHANE",color=Gold,modifier=Modifier.clickable{back()})
@@ -296,9 +325,13 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
       Text(item.text,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=12.dp))
       Text("KAYNAK: ${item.source}",color=Gold,fontSize=11.sp,modifier=Modifier.padding(top=10.dp))
       Row(verticalAlignment=Alignment.CenterVertically){
-       TextButton(onClick={tts.language=Locale("tr","TR");tts.speak("${item.title}. ${item.text}",TextToSpeech.QUEUE_FLUSH,null,"lesson_${i}")}){Text("🔊 DİNLE",color=Gold)}
+       TextButton(enabled=maleVoiceAvailable,onClick={activeText="${item.title}. ${item.text}";chunks=activeText.split(Regex("(?<=[.!?])\\s+").toRegex()).filter{it.isNotBlank()};chunkIndex=0;isPaused=false;isPlaying=true;tts.speak(chunks.firstOrNull().orEmpty(),TextToSpeech.QUEUE_FLUSH,null,"lesson_chunk_0")}){Text("▶ DİNLE",color=Gold)}
+       TextButton(enabled=isPlaying,onClick={tts.stop();isPlaying=false;isPaused=true}){Text("Ⅱ DURAKLAT",color=Gold)}
+       TextButton(enabled=isPaused&&maleVoiceAvailable,onClick={isPlaying=true;isPaused=false;tts.speak(chunks.getOrNull(chunkIndex).orEmpty(),TextToSpeech.QUEUE_FLUSH,null,"lesson_chunk_$chunkIndex")}){Text("▶ DEVAM",color=Gold)}
+       TextButton(enabled=isPlaying||isPaused,onClick={tts.stop();isPlaying=false;isPaused=false;chunkIndex=0;chunks= emptyList()}){Text("■ DURDUR",color=Gold)}
        TextButton(onClick=complete){Text("✓ OKUDUM",color=Gold)}
       }
+      if(!maleVoiceAvailable){Text(if(engineReady)"Bu cihazda erkek olduğu doğrulanabilen Türkçe ses bulunamadı. Kadın sesi kullanılmadı." else "Türkçe erkek ses kontrol ediliyor…",color=Muted,fontSize=11.sp)}
      }
     }
    }
@@ -341,6 +374,25 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
    }
   }
   if(!checked)Button(onClick=onCheck,enabled=choice>=0,modifier=Modifier.fillMaxWidth().padding(top=14.dp)){Text("CEVABI KONTROL ET")}
+ }
+}
+@Composable fun AboutScreen(back:()->Unit){
+ Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)){
+  Text("‹ ANA SAYFA",color=Gold,modifier=Modifier.clickable{back()})
+  Spacer(Modifier.height(26.dp))
+  Text("BİRİLİM MEDRESE",color=Gold,fontSize=12.sp,fontWeight=FontWeight.Bold,letterSpacing=2.sp)
+  Text("İlim, amel ve güzel ahlak yolculuğu.",color=Cream,fontSize=27.sp,fontWeight=FontWeight.Bold,lineHeight=34.sp,modifier=Modifier.padding(top=10.dp))
+  Text("Birİlim Medrese; Kur’an-ı Kerim, siyer, hadis, akaid, fıkıh, ibadetler ve İslam ahlakı alanlarında düzenli öğrenmeyi desteklemek amacıyla hazırlanan dijital bir ilim kütüphanesidir.",color=Muted,fontSize=15.sp,lineHeight=24.sp,modifier=Modifier.padding(top=16.dp))
+  Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth().padding(top=22.dp)){
+   Column(Modifier.padding(18.dp)){
+    Text("GELİŞTİRİCİ",color=Gold,fontSize=10.sp,fontWeight=FontWeight.Bold,letterSpacing=1.5.sp)
+    Text("Muhammed Ali Karadağ",color=Cream,fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=8.dp))
+    Text("Birİlim Medrese • Android uygulaması",color=Muted,fontSize=12.sp,modifier=Modifier.padding(top=5.dp))
+   }
+  }
+  Text("İLİMDE GÜVEN VE SORUMLULUK",color=Gold,fontSize=11.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=24.dp))
+  Text("Dinî konular açıklanırken ayet, hadis ve klasik kaynaklara dayanmaya; mezhepler arasındaki farklılıkları açıkça belirtmeye özen gösterilir. İhtilaflı rivayetler kesin bilgi gibi sunulmamalı, kişisel fetva gerektiren meselelerde ehil din görevlilerine başvurulmalıdır.",color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=8.dp))
+  Text("SÜRÜM 2.0 • BİRİLİM MEDRESE",color=Muted,fontSize=10.sp,letterSpacing=1.sp,modifier=Modifier.padding(top=26.dp,bottom=24.dp))
  }
 }
 @Composable fun ProfileScreen(name:String,score:Int,done:Int,onName:(String)->Unit,back:()->Unit){
