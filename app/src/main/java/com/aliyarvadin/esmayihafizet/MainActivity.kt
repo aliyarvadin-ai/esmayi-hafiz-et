@@ -49,7 +49,7 @@ data class Lesson(val title:String,val text:String,val source:String)
 data class Course(val icon:String,val title:String,val subtitle:String,val lessons:List<Lesson>)
 data class Question(val topic:String,val text:String,val options:List<String>,val answer:Int,val note:String,val source:String)
 private fun l(t:String,b:String,s:String="Kur’an-ı Kerim ve temel İslami ilimler kaynakları")=Lesson(t,b,s)
-private val courses=listOf(
+private val courses=(listOf(
  Course("▤","Kur’an-ı Kerim","Sureler, ayetler ve Kur’an ilimleri",listOf(
   l("Kur’an’a giriş","Kur’an-ı Kerim, İslam inancına göre Allah’ın Cebrâil aracılığıyla Hz. Muhammed’e vahyettiği son ilahî kitaptır. 114 sureden oluşur; Müslümanlar onu okur, anlamaya çalışır ve hayatlarına rehber edinir.","Bakara 2:2; İsrâ 17:9"),
   l("Fâtiha Suresi","Fâtiha; hamd, kulluk, yardım dileme ve doğru yola hidayet isteme temalarını taşır. Namazda okunan temel suredir. Ayetleri anlamıyla birlikte öğrenmek, kulluk bilincini güçlendirir.","Fâtiha 1:1-7"),
@@ -118,7 +118,7 @@ private val courses=listOf(
   l("Medreseler","Medreseler, İslam dünyasında ilimlerin düzenli biçimde öğretildiği kurumlardır. Eğitim programları dönem ve bölgeye göre farklılaşmıştır.","İslam eğitim tarihi"),
   l("İlim insanları","Hârizmî matematik, İbn Sînâ tıp ve felsefe, Bîrûnî astronomi ve coğrafya alanlarında etkili eserler vermiştir. İsimler tarihsel bağlamları içinde incelenmelidir.","Bilim tarihi kaynakları")
  ))
-)
+)).map { course -> course.copy(lessons = course.lessons + supplementalLessons(course.title)) }
 private val asmaQuestions = asmaNames.mapIndexed { i, item ->
  val distractors = listOf(
   asmaNames[(i+11)%asmaNames.size].meaning,
