@@ -101,11 +101,7 @@ private val courses=listOf(
   l("Gıybet ve iftira","Gıybet, kişinin arkasından hoşlanmayacağı bir özelliğini doğru olsa bile anmaktır. İftira ise gerçek olmayan bir şeyi isnat etmektir.","Hucurât 49:12"),
   l("Aile ve komşuluk","Aileye iyi davranmak, komşuya eziyet etmemek, ihtiyaç sahibini gözetmek ve güzel söz söylemek temel ahlak ilkelerindendir.","Nisâ 4:36")
  )),
- Course("Aa","Arapça ve Tecvid","Harfler, harekeler ve Kur’an okuma",listOf(
-  l("Arapça harfleri","Kur’an Arapçasını öğrenmeye harflerin mahreç ve sıfatlarını tanıyarak başlanır. Harflerin kelime başı, ortası ve sonundaki yazılışları değişebilir.","Elifba ve tecvid kaynakları"),
-  l("Hareke ve med","Fetha, kesra ve damme kısa sesleri; med işaretleri uzatmaları gösterir. Doğru okuma için sesli tekrar ve hoca düzeltmesi önemlidir.","Temel tecvid kaynakları"),
-  l("Tecvid","Tecvid, Kur’an harflerini mahreç ve sıfatlarına uygun okumayı öğretir. Dinleme, taklit ve ehil bir hocadan düzeltme almak öğrenmeyi destekler.","İbnü’l-Cezerî, el-Mukaddime")
- )),
+ Course("Aa","Arapça ve Tecvid","Mahreç, sıfat, tecvid kuralları ve tilavet pratiği",tecvidDersleri()),
  Course("◉","İman ve Akaid","İman esasları ve temel kavramlar",listOf(
   l("İmanın şartları","İman esasları Allah’a, meleklere, kitaplara, peygamberlere, ahiret gününe ve kadere iman başlıklarıyla öğretilir.","Müslim, Îmân 1"),
   l("Tevhid","Tevhid, Allah’ın bir ve eşsiz olduğuna inanmaktır. İhlâs suresi bu inancı özlü biçimde ifade eder.","İhlâs Suresi"),
