@@ -1,6 +1,11 @@
 package com.aliyarvadin.esmayihafizet
 
 import android.os.Bundle
+import android.media.AudioManager
+import android.media.ToneGenerator
+import android.speech.tts.TextToSpeech
+import android.content.Context
+import java.util.Locale
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -11,6 +16,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.scaleIn
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -124,6 +133,19 @@ private val courses=listOf(
   l("İlim insanları","Hârizmî matematik, İbn Sînâ tıp ve felsefe, Bîrûnî astronomi ve coğrafya alanlarında etkili eserler vermiştir. İsimler tarihsel bağlamları içinde incelenmelidir.","Bilim tarihi kaynakları")
  ))
 )
+private val asmaQuestions = asmaNames.mapIndexed { i, item ->
+ val distractors = listOf(
+  asmaNames[(i+11)%asmaNames.size].meaning,
+  asmaNames[(i+29)%asmaNames.size].meaning,
+  asmaNames[(i+47)%asmaNames.size].meaning
+ ).distinct().take(3)
+ val options = (distractors + item.meaning).sortedBy { it.hashCode() xor i }
+ Question("Esmaül Hüsna", "${item.name} ismi ne anlama gelir?", options, options.indexOf(item.meaning),
+  "${item.name}: ${item.meaning}. İsimlerin anlamları kaynak ve tercüme geleneğine göre küçük ifade farklılıkları gösterebilir.",
+  "Esmaül Hüsna açıklamaları; Kur’an ve şerh geleneği")
+}
+private val allQuestions = questions + asmaQuestions
+
 private val questions=listOf(
  Question("Kur’an","Kur’an-ı Kerim kaç sureden oluşur?",listOf("110","112","114","116"),2,"Kur’an 114 sureden oluşur.","Kur’an-ı Kerim"),
  Question("Kur’an","Mushaf’ın ilk suresi hangisidir?",listOf("Bakara","Fâtiha","İhlâs","Nâs"),1,"Mushaf Fâtiha suresiyle başlar.","Fâtiha Suresi"),
@@ -163,7 +185,7 @@ private val questions=listOf(
    when(page){
     "course"->CourseScreen(selected,{page="home"},{completed++})
     "library"->LibraryScreen(search,{search=it},{selected=it;page="course"},{page="home"})
-    "quiz"->QuizScreen(questions[qi%questions.size],qi+1,score,choice,checked,{choice=it},{if(!checked&&choice>=0){checked=true;if(choice==questions[qi%questions.size].answer)score+=10}},{qi++;choice=-1;checked=false},{page="home"})
+    "quiz"->QuizScreen(allQuestions[qi%allQuestions.size],qi+1,score,choice,checked,{choice=it},{if(!checked&&choice>=0){checked=true;if(choice==questions[qi%questions.size].answer)score+=10}},{qi++;choice=-1;checked=false},{page="home"})
     "profile"->ProfileScreen(name,score,completed,{name=it},{page="home"})
     else->HomeScreen(name,score,completed,{selected=it;page="course"},{page="quiz"},{page="library"},{page="profile"})
    }
@@ -234,18 +256,29 @@ private val questions=listOf(
  }
 }
 @Composable fun CourseScreen(c:Course,back:()->Unit,complete:()->Unit){
+ val context=LocalContext.current
+ val tts=remember{TextToSpeech(context){status->if(status==TextToSpeech.SUCCESS)ttsLanguageReady=true}}
+ DisposableEffect(tts){onDispose{tts.stop();tts.shutdown()}}
+ val lessonItems=if(c.title=="Esmaül Hüsna") asmaNames.map{Lesson(it.name,it.meaning+" Bu ismi öğrenirken anlamını, Kur’an’daki kullanımını ve kulun hayatına yansıyan ahlaki yönünü birlikte düşün.", "Esmaül Hüsna kaynakları; Kur’an ayetleri ve klasik şerhler")} else c.lessons
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)){
   Text("‹  KÜTÜPHANE",color=Gold,modifier=Modifier.clickable{back()})
   Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(22.dp),modifier=Modifier.padding(vertical=16.dp)){
-   Column(Modifier.padding(20.dp)){Text(c.icon,fontSize=32.sp);Text(c.title,color=Cream,fontSize=24.sp,fontWeight=FontWeight.Bold);Text(c.subtitle,color=Muted);Text("${c.lessons.size} ders • Okuma",color=Gold,fontSize=12.sp,modifier=Modifier.padding(top=10.dp))}
+   Column(Modifier.padding(20.dp)){Text(c.icon,fontSize=32.sp);Text(c.title,color=Cream,fontSize=24.sp,fontWeight=FontWeight.Bold);Text(c.subtitle,color=Muted);Text("${lessonItems.size} konu • Okuma ve dinleme",color=Gold,fontSize=12.sp,modifier=Modifier.padding(top=10.dp))}
   }
-  Text("DERSLER VE OKUMA NOTLARI",color=Gold,fontWeight=FontWeight.Bold)
-  c.lessons.forEachIndexed{i,item->
+  Text(if(c.title=="Esmaül Hüsna")"99 GÜZEL İSİM" else "DERSLER VE OKUMA NOTLARI",color=Gold,fontWeight=FontWeight.Bold)
+  lessonItems.forEachIndexed{i,item->
    var expanded by remember(c.title,i){mutableStateOf(i==0)}
    Card(Modifier.fillMaxWidth().padding(vertical=5.dp),colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(15.dp)){
     Column(Modifier.fillMaxWidth().clickable{expanded=!expanded}.padding(15.dp)){
      Row(verticalAlignment=Alignment.CenterVertically){Text("${i+1}.",color=Gold);Spacer(Modifier.width(8.dp));Text(item.title,color=Cream,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f));Text(if(expanded)"−" else "+",color=Gold,fontSize=22.sp)}
-     if(expanded){Text(item.text,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=12.dp));Text("KAYNAK: ${item.source}",color=Gold,fontSize=11.sp,modifier=Modifier.padding(top=10.dp));TextButton(onClick=complete){Text("✓ OKUDUM · TAMAMLANDI",color=Gold)}}
+     if(expanded){
+      Text(item.text,color=Cream,fontSize=14.sp,lineHeight=22.sp,modifier=Modifier.padding(top=12.dp))
+      Text("KAYNAK: ${item.source}",color=Gold,fontSize=11.sp,modifier=Modifier.padding(top=10.dp))
+      Row(verticalAlignment=Alignment.CenterVertically){
+       TextButton(onClick={tts.language=Locale("tr","TR");tts.speak("${item.title}. ${item.text}",TextToSpeech.QUEUE_FLUSH,null,"lesson_${i}")}){Text("🔊 DİNLE",color=Gold)}
+       TextButton(onClick=complete){Text("✓ OKUDUM",color=Gold)}
+      }
+     }
     }
    }
   }
@@ -261,16 +294,32 @@ private val questions=listOf(
  }
 }
 @Composable fun QuizScreen(q:Question,n:Int,score:Int,choice:Int,checked:Boolean,onChoice:(Int)->Unit,onCheck:()->Unit,next:()->Unit,back:()->Unit){
+ val tone=remember{ToneGenerator(AudioManager.STREAM_MUSIC,85)}
+ DisposableEffect(tone){onDispose{tone.release()}}
+ LaunchedEffect(checked,choice,n){if(checked){tone.startTone(if(choice==q.answer)ToneGenerator.TONE_PROP_ACK else ToneGenerator.TONE_PROP_NACK,220)}}
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)){
   Text("‹  ANA SAYFA",color=Gold,modifier=Modifier.clickable{back()})
   Text("BİLGİ YARIŞMASI",color=Gold,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=22.dp))
-  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text("Soru $n / ${questions.size}",color=Muted);Text("$score puan",color=Gold)}
-  LinearProgressIndicator(progress={(n%questions.size).toFloat()/questions.size},modifier=Modifier.fillMaxWidth().padding(vertical=12.dp),color=Gold,trackColor=Green)
+  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text("Soru $n / ${allQuestions.size}",color=Muted);Text("$score puan",color=Gold)}
+  LinearProgressIndicator(progress={(n%allQuestions.size).toFloat()/allQuestions.size},modifier=Modifier.fillMaxWidth().padding(vertical=12.dp),color=Gold,trackColor=Green)
   Text(q.topic.uppercase(),color=Gold,fontSize=11.sp,fontWeight=FontWeight.Bold)
   Card(colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(20.dp),modifier=Modifier.padding(vertical=12.dp)){Text(q.text,color=Cream,fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(20.dp))}
-  q.options.forEachIndexed{i,o->Card(Modifier.fillMaxWidth().padding(vertical=5.dp).clickable{if(!checked)onChoice(i)},colors=CardDefaults.cardColors(containerColor=if(choice==i)Gold.copy(.22f)else Green),shape=RoundedCornerShape(13.dp)){Row(Modifier.padding(16.dp)){Text("${'A'+i}",color=Gold,fontWeight=FontWeight.Bold);Spacer(Modifier.width(12.dp));Text(o,color=Cream)}}}
-  if(checked){val ok=choice==q.answer;Text(if(ok)"✓ Doğru cevap!" else "Doğru cevap: ${q.options[q.answer]}",color=if(ok)Gold else Color(0xFFFFB4A9),fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp));Text(q.note,color=Cream,modifier=Modifier.padding(top=8.dp));Text("Kaynak: ${q.source}",color=Gold,fontSize=11.sp);Button(onClick=next,modifier=Modifier.fillMaxWidth().padding(top=12.dp)){Text("SONRAKİ SORU")}}
-  else Button(onClick=onCheck,enabled=choice>=0,modifier=Modifier.fillMaxWidth().padding(top=14.dp)){Text("CEVABI KONTROL ET")}
+  q.options.forEachIndexed{i,o->
+   val selected=choice==i
+   Card(Modifier.fillMaxWidth().padding(vertical=5.dp).clickable{if(!checked)onChoice(i)},colors=CardDefaults.cardColors(containerColor=if(selected)Gold.copy(.22f)else Green),shape=RoundedCornerShape(13.dp)){
+    Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically){Text("${'A'+i}",color=Gold,fontWeight=FontWeight.Bold);Spacer(Modifier.width(12.dp));Text(o,color=Cream,modifier=Modifier.weight(1f));if(selected)Text("●",color=Gold)}
+   }
+  }
+  AnimatedVisibility(visible=checked,enter=fadeIn()+scaleIn()){
+   Column{
+    val ok=choice==q.answer
+    Text(if(ok)"✓ DOĞRU CEVAP!" else "DOĞRU CEVAP: ${q.options[q.answer]}",color=if(ok)Gold else Color(0xFFFFB4A9),fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp))
+    Text(q.note,color=Cream,modifier=Modifier.padding(top=8.dp))
+    Text("Kaynak: ${q.source}",color=Gold,fontSize=11.sp)
+    Button(onClick=next,modifier=Modifier.fillMaxWidth().padding(top=12.dp)){Text("SONRAKİ SORU")}
+   }
+  }
+  if(!checked)Button(onClick=onCheck,enabled=choice>=0,modifier=Modifier.fillMaxWidth().padding(top=14.dp)){Text("CEVABI KONTROL ET")}
  }
 }
 @Composable fun ProfileScreen(name:String,score:Int,done:Int,onName:(String)->Unit,back:()->Unit){
