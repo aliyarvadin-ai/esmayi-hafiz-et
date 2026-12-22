@@ -85,13 +85,7 @@ private val courses=listOf(
   l("Oruçta mazeret hükümleri","Hastalık, yolculuk, gebelik ve benzeri mazeretlerin oruca etkisi şartlara göre değerlendirilir. Kaza, fidye ve ruhsat hükümleri kişisel duruma ve mezhebe göre öğrenilmelidir.","Dört mezhebin savm bahisleri"),
   l("Fetva ve soru sorma adabı","Fetva, dinî bir mesele hakkında ehil merciin açıklamasıdır. Soru sorarken olayın şartları eksiksiz anlatılmalı; farklı mezheplerin hükümleri birbirine karıştırılmamalıdır.","Fetva usulü ve ilmihal kaynakları")
  )),
- Course("🕌","İbadet Rehberi","Abdest, gusül, namaz, oruç, zekât, hac",listOf(
-  l("Abdest","Abdest, belirli organların usulüne uygun yıkanması ve mesh edilmesiyle yapılan hükmî temizliktir. Namaz gibi ibadetler için şarttır. Ayrıntılı hükümler mezheplere göre incelenir.","Mâide 5:6"),
-  l("Gusül","Gusül, gerekli durumlarda yapılan büyük hükmî temizliktir. Gerektiren durumlar ve geçerlilik şartları fıkıh kitaplarında açıklanır.","Nisâ 4:43; Mâide 5:6"),
-  l("Namaz","Namaz, Müslümanın Allah ile bağını canlı tutan temel ibadettir. Vakitleri, şartları ve rükünleri fıkıh ilminde ayrıntılı biçimde öğretilir.","Ankebût 29:45; Nisâ 4:103"),
-  l("Oruç","Ramazan orucu, tan yerinin ağarmasından güneşin batışına kadar niyet ederek yeme, içme ve orucu bozan davranışlardan uzak durmaktır. Hastalık ve yolculuk gibi mazeretlerin hükümleri ayrıca ele alınır.","Bakara 2:183-185"),
-  l("Zekât ve hac","Zekât, şartları oluşan malın belirli kısmını hak sahiplerine vermektir. Hac, gücü yeten Müslümanın ömründe bir kez yerine getirmesi gereken ibadettir.","Tevbe 9:60; Âl-i İmrân 3:97")
- )),
+ Course("🕌","İbadet Rehberi","Abdest, gusül, 32 farz, namaz ve ibadetlerin adım adım öğretimi",ibadetLessons()),
  Course("🌙","Peygamberler Tarihi","Kur’an’da adı geçen peygamberler ve kıssalar",listOf(
   l("Peygamberlik","Peygamberler Allah’ın mesajını insanlara bildirmekle görevlendirilen elçilerdir. Kur’an kıssaları tevhid, sabır, adalet ve ibret bilinci kazandırır.","Bakara 2:136; Enbiyâ 21:25"),
   l("Hz. Âdem","Kur’an’da Hz. Âdem’in yaratılışı, kendisine isimlerin öğretilmesi, imtihanı ve tövbesi anlatılır. Kıssa, hata karşısında pişmanlık ve Allah’a yönelişi öğretir.","Bakara 2:30-39"),
