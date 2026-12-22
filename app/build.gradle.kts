@@ -7,7 +7,7 @@ android {
     namespace = "com.aliyarvadin.esmayihafizet"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.aliyarvadin.esmayihafizet"
+        applicationId = "com.aliyarvadin.birilimmedrese"
         minSdk = 24
         targetSdk = 35
         versionCode = 2
