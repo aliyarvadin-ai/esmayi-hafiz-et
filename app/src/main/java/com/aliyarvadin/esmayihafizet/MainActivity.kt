@@ -516,19 +516,23 @@ private fun fetchJson(url:String):JSONObject{
  connection.connectTimeout=15000;connection.readTimeout=20000;connection.requestMethod="GET"
  return try { JSONObject(connection.inputStream.bufferedReader(Charsets.UTF_8).use{it.readText()}) } finally { connection.disconnect() }
 }
-private suspend fun fetchSurahList():List<QuranSurah> = withContext(Dispatchers.IO){
- val data=fetchJson("https://api.alquran.cloud/v1/surah").getJSONArray("data")
- (0 until data.length()).map{ i ->
-  val o=data.getJSONObject(i)
-  QuranSurah(o.getInt("number"),o.getString("name"),o.getString("englishName"),o.getInt("numberOfAyahs"),o.getString("revelationType"))
+private suspend fun fetchSurahList(): List<QuranSurah> {
+ return withContext(Dispatchers.IO) {
+  val data = fetchJson("https://api.alquran.cloud/v1/surah").getJSONArray("data")
+  (0 until data.length()).map { i ->
+   val o = data.getJSONObject(i)
+   QuranSurah(o.getInt("number"), o.getString("name"), o.getString("englishName"), o.getInt("numberOfAyahs"), o.getString("revelationType"))
+  }
  }
 }
-private suspend fun fetchSurahAyahs(number:Int):List<QuranAyah> = withContext(Dispatchers.IO){
- val data=fetchJson("https://api.alquran.cloud/v1/surah/$number/editions/quran-uthmani,tr.diyanet").getJSONArray("data")
- val arabic=data.getJSONObject(0).getJSONArray("ayahs")
- val turkish=data.getJSONObject(1).getJSONArray("ayahs")
- (0 until arabic.length()).map{ i ->
-  QuranAyah(arabic.getJSONObject(i).getInt("numberInSurah"),arabic.getJSONObject(i).getString("text"),turkish.getJSONObject(i).getString("text"))
+private suspend fun fetchSurahAyahs(number: Int): List<QuranAyah> {
+ return withContext(Dispatchers.IO) {
+  val data = fetchJson("https://api.alquran.cloud/v1/surah/$number/editions/quran-uthmani,tr.diyanet").getJSONArray("data")
+  val arabic = data.getJSONObject(0).getJSONArray("ayahs")
+  val turkish = data.getJSONObject(1).getJSONArray("ayahs")
+  (0 until arabic.length()).map { i ->
+   QuranAyah(arabic.getJSONObject(i).getInt("numberInSurah"), arabic.getJSONObject(i).getString("text"), turkish.getJSONObject(i).getString("text"))
+  }
  }
 }
 @Composable fun QuranReaderScreen(back:()->Unit){
@@ -577,8 +581,9 @@ private suspend fun fetchSurahAyahs(number:Int):List<QuranAyah> = withContext(Di
    }
    Text("Sure bilgileri ve ayet metinleri çevrimiçi AlQuran Cloud hizmetinden alınır.",color=Muted,fontSize=10.sp,modifier=Modifier.padding(top=8.dp))
   }else{
-   Text(selected!!.name,color=Cream,fontSize=26.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=18.dp))
-   Text("${selected!!.englishName} • ${selected!!.ayahCount} ayet • ${selected!!.revelation}",color=Muted,fontSize=12.sp)
+   val chosen=selected!!
+   Text(chosen.name,color=Cream,fontSize=26.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=18.dp))
+   Text("${chosen.englishName} • ${chosen.ayahCount} ayet • ${chosen.revelation}",color=Muted,fontSize=12.sp)
    if(loading) CircularProgressIndicator(color=Gold,modifier=Modifier.padding(20.dp))
    if(error.isNotBlank()) Text(error,color=Color(0xFFFFC2B8),modifier=Modifier.padding(10.dp))
    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top=10.dp)){
