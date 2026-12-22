@@ -657,7 +657,7 @@ private suspend fun fetchSurahAyahs(number: Int): List<QuranAyah> {
          if(audioLoading) Text("Yükleniyor…",color=Muted,fontSize=11.sp)
          if(audioPlaying) TextButton(onClick={audioPlayer?.pause();audioPlaying=false;audioPaused=true}){Text("Ⅱ DURAKLAT",color=Gold)}
          if(audioPaused) TextButton(onClick={audioPlayer?.start();audioPlaying=true;audioPaused=false}){Text("▶ DEVAM",color=Gold)}
-         if(audioPlaying||audioPaused||audioLoading) TextButton(onClick={stopRecitation}){Text("■ DURDUR",color=Gold)}
+         if(audioPlaying||audioPaused||audioLoading) TextButton(onClick={stopRecitation()}){Text("■ DURDUR",color=Gold)}
         }
        }
       }
