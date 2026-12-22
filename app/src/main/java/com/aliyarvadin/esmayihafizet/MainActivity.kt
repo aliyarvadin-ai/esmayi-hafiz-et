@@ -1,6 +1,8 @@
 package com.aliyarvadin.esmayihafizet
 
 import android.os.Bundle
+import android.media.AudioManager
+import android.media.ToneGenerator
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -53,7 +55,7 @@ private val questions = listOf(
    when(page) {
     "quiz" -> QuizPage(questions[index % questions.size], index+1, score, choice, checked,
       { if(!checked) choice=it },
-      { if(!checked && choice>=0) { checked=true; if(choice==questions[index % questions.size].answer) score+=10 } },
+      { if(!checked && choice>=0) { checked=true; if(choice==questions[index % questions.size].answer) { score+=10; ToneGenerator(AudioManager.STREAM_MUSIC,80).startTone(ToneGenerator.TONE_PROP_ACK,180) } else { ToneGenerator(AudioManager.STREAM_MUSIC,70).startTone(ToneGenerator.TONE_PROP_NACK,220) } } },
       { index++; choice=-1; checked=false }, { page="home" })
     "profile" -> ProfilePage(name, score, { name=it }, { page="home" })
     "soon" -> CenterPage("Bu bölüm hazırlanıyor", "Yeni içerikler sırayla eklenecek.") { page="home" }
@@ -147,8 +149,13 @@ private val questions = listOf(
  }
 }
 @Composable fun CenterPage(title:String,subtitle:String,onBack:()->Unit) {
- Column(Modifier.fillMaxSize().padding(24.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally) {
-  Text(title,color=Gold,fontSize=22.sp,fontWeight=FontWeight.Bold); Text(subtitle,color=Ivory,modifier=Modifier.padding(12.dp))
-  Button(onClick=onBack) { Text("ANA SAYFAYA DÖN") }
+ val topics = listOf("Hanefî, Şâfiî, Mâlikî ve Hanbelî mezhepleri","Abdest, namaz, oruç, zekât ve hac hükümleri","Kur’an sureleri ve temel kavramlar","Hadis ve sünnet bilgisi","Peygamberler tarihi ve siyer","Sahabe hayatları","Esmaül Hüsna ve dualar","Ahlak, adap ve kul hakkı")
+ Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp)) {
+  Text("‹ ANA SAYFA",color=Gold,modifier=Modifier.clickable { onBack() })
+  Text(title,color=Gold,fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=20.dp))
+  Text("Bu bölümün öğrenme başlıkları",color=Ivory,fontSize=19.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(vertical=12.dp))
+  topics.forEachIndexed { i, item -> Card(Modifier.fillMaxWidth().padding(vertical=5.dp),colors=CardDefaults.cardColors(containerColor=Green),shape=RoundedCornerShape(14.dp)){Text((i+1).toString()+".  "+item,color=Ivory,modifier=Modifier.padding(15.dp))} }
+  Text("Ders metinleri ve kaynaklı soru havuzu bu alanlara sırayla eklenecek.",color=Ivory.copy(.7f),modifier=Modifier.padding(vertical=12.dp))
+  Button(onClick=onBack,modifier=Modifier.fillMaxWidth()) { Text("ANA SAYFAYA DÖN") }
  }
 }
