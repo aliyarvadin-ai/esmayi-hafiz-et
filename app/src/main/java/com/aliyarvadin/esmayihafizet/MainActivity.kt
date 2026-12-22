@@ -377,7 +377,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
   } else { voiceReady=false; voiceWarning="Metin okuma motoru başlatılamadı." }
  } }
  engineHolder[0]=tts
- val lessonItems=if(c.title=="Esmaül Hüsna") asmaNames.map{Lesson(it.name,it.meaning+" Bu ismi öğrenirken anlamını, Kur’an’daki kullanımını ve kulun hayatına yansıyan ahlaki yönünü birlikte düşün.", "Esmaül Hüsna kaynakları; Kur’an ayetleri ve klasik şerhler")} else c.lessons
+ val lessonItems=if(c.title=="Esmaül Hüsna") asmaNames.map{Lesson(it.name,it.arabic+"\\n\\n"+it.meaning+" Bu ismi öğrenirken anlamını, Kur’an’daki kullanımını ve kulun hayatına yansıyan ahlaki yönünü birlikte düşün.", "Esmaül Hüsna kaynakları; Kur’an ayetleri ve klasik şerhler")} else c.lessons
  var activeText by remember { mutableStateOf("") }
 
  fun speakFrom(index:Int){
