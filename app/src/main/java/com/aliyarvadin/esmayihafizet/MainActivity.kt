@@ -167,7 +167,14 @@ private val questions=listOf(
  Question("Kur’an","Kur’an’da adı açıkça geçen kadın kimdir?",listOf("Âsiye","Meryem","Hatice","Fâtıma"),1,"Hz. Meryem Kur’an’da adıyla anılır.","Meryem Suresi"),
  Question("İbadet","Hac ibadeti hangi şehirde yerine getirilir?",listOf("Medine","Kudüs","Mekke","Taif"),2,"Hac Mekke ve çevresindeki belirlenmiş kutsal mekânlarda yapılır.","Âl-i İmrân 3:97")
 )
-private val allQuestions = questions + asmaQuestions
+private val asmaRecognitionQuestions = asmaNames.mapIndexed { i, item ->
+ val options = listOf(item.name, asmaNames[(i+17)%asmaNames.size].name, asmaNames[(i+37)%asmaNames.size].name, asmaNames[(i+59)%asmaNames.size].name)
+  .distinct().sortedBy { it.hashCode() xor (i*3) }
+ Question("Esmaül Hüsna", "${item.meaning} anlamına gelen güzel isim hangisidir?", options, options.indexOf(item.name),
+  "${item.name}: ${item.meaning}. İsimlerin anlamları tercüme ve şerh geleneğine göre farklı ifadelerle aktarılabilir.",
+  "Esmaül Hüsna açıklamaları; Kur’an ve klasik şerhler")
+}
+private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
 
 
 @Composable fun BirIlimApp(){
