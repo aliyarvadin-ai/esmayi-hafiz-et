@@ -144,8 +144,6 @@ private val asmaQuestions = asmaNames.mapIndexed { i, item ->
   "${item.name}: ${item.meaning}. İsimlerin anlamları kaynak ve tercüme geleneğine göre küçük ifade farklılıkları gösterebilir.",
   "Esmaül Hüsna açıklamaları; Kur’an ve şerh geleneği")
 }
-private val allQuestions = questions + asmaQuestions
-
 private val questions=listOf(
  Question("Kur’an","Kur’an-ı Kerim kaç sureden oluşur?",listOf("110","112","114","116"),2,"Kur’an 114 sureden oluşur.","Kur’an-ı Kerim"),
  Question("Kur’an","Mushaf’ın ilk suresi hangisidir?",listOf("Bakara","Fâtiha","İhlâs","Nâs"),1,"Mushaf Fâtiha suresiyle başlar.","Fâtiha Suresi"),
@@ -169,6 +167,8 @@ private val questions=listOf(
  Question("Kur’an","Kur’an’da adı açıkça geçen kadın kimdir?",listOf("Âsiye","Meryem","Hatice","Fâtıma"),1,"Hz. Meryem Kur’an’da adıyla anılır.","Meryem Suresi"),
  Question("İbadet","Hac ibadeti hangi şehirde yerine getirilir?",listOf("Medine","Kudüs","Mekke","Taif"),2,"Hac Mekke ve çevresindeki belirlenmiş kutsal mekânlarda yapılır.","Âl-i İmrân 3:97")
 )
+private val allQuestions = questions + asmaQuestions
+
 
 @Composable fun BirIlimApp(){
  var page by remember{mutableStateOf("home")}
@@ -257,7 +257,7 @@ private val questions=listOf(
 }
 @Composable fun CourseScreen(c:Course,back:()->Unit,complete:()->Unit){
  val context=LocalContext.current
- val tts=remember{TextToSpeech(context){status->if(status==TextToSpeech.SUCCESS)ttsLanguageReady=true}}
+ val tts=remember{TextToSpeech(context){}}
  DisposableEffect(tts){onDispose{tts.stop();tts.shutdown()}}
  val lessonItems=if(c.title=="Esmaül Hüsna") asmaNames.map{Lesson(it.name,it.meaning+" Bu ismi öğrenirken anlamını, Kur’an’daki kullanımını ve kulun hayatına yansıyan ahlaki yönünü birlikte düşün.", "Esmaül Hüsna kaynakları; Kur’an ayetleri ve klasik şerhler")} else c.lessons
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)){
