@@ -213,6 +213,7 @@ private val courses=listOf(
   l("Bilâl-i Habeşî, Mus'ab b. Umeyr ve Selmân-ı Fârisî","Bilâl'in inancı uğruna sabrı ve ezanla ilişkisi; Mus'ab b. Umeyr'in Medine'ye öğretmen olarak gönderilmesi ve İslam'ın yayılmasındaki hizmeti; Selmân-ı Fârisî'nin hakikat arayışı ve Hendek Savaşı'ndaki görüşü biyografik olarak ele alınır. Menkıbe ile tarihî bilgi ayrılmalıdır.","İbn Sa'd, et-Tabakât; İbn Hişâm, es-Sîre; hadis ve tabakât kaynakları")
  ))
 
+)
 private val asmaQuestions = asmaNames.mapIndexed { i, item ->
  val distractors = listOf(
   asmaNames[(i+11)%asmaNames.size].meaning,
