@@ -9,6 +9,7 @@ import android.content.Context
 import java.util.Locale
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -18,6 +19,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
@@ -194,7 +197,7 @@ private val allQuestions = questions + asmaQuestions + asmaRecognitionQuestions
  Column(Modifier.fillMaxSize().background(Deep)){
   Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal=18.dp)){
    Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=18.dp),verticalAlignment=Alignment.CenterVertically){
-    Box(Modifier.size(48.dp).background(Gold,RoundedCornerShape(16.dp)),contentAlignment=Alignment.Center){Text("ب",color=Deep,fontSize=30.sp,fontWeight=FontWeight.Bold)}
+    Image(painter=painterResource(id=R.drawable.bir_ilim_logo),contentDescription="Birİlim Medrese logosu",modifier=Modifier.size(58.dp),contentScale=ContentScale.Fit)
     Spacer(Modifier.width(12.dp))
     Column(Modifier.weight(1f)){Text("BİRİLİM",color=Cream,fontWeight=FontWeight.ExtraBold,fontSize=19.sp,letterSpacing=2.sp);Text("MEDRESE • İLİM YOLCULUĞU",color=Gold,fontSize=9.sp,letterSpacing=1.5.sp)}
     Text("☾",color=Gold,fontSize=30.sp)
