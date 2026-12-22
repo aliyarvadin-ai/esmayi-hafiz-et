@@ -152,9 +152,7 @@ private val courses=listOf(
   l("Medreseler","Medreseler, İslam dünyasında ilimlerin düzenli biçimde öğretildiği kurumlardır. Eğitim programları dönem ve bölgeye göre farklılaşmıştır.","İslam eğitim tarihi"),
   l("İlim insanları","Hârizmî matematik, İbn Sînâ tıp ve felsefe, Bîrûnî astronomi ve coğrafya alanlarında etkili eserler vermiştir. İsimler tarihsel bağlamları içinde incelenmelidir.","Bilim tarihi kaynakları")
  ))
-)
-
- + listOf(
+) + listOf(
  Course("✧","Abdest ve Gusül Akademisi","Temizlik, farzlar, sünnetler ve uygulama sırası",listOf(
   l("Abdestin anlamı ve hazırlığı","Abdest, namaz gibi bazı ibadetler için gerekli olan hükmî temizliktir. Önce kalben niyet edilir; eller, ağız ve burun temizliği için su kullanılır. Su temiz ve kullanılabilir olmalı; uzuvlarda suyun deriye ulaşmasını engelleyen tabaka bulunmamalıdır. Bu hazırlık anlatımı Hanefî ilmihalindeki yaygın uygulamayı esas alır.","Mâide 5:6; Diyanet İlmihali, Tahâret"),
   l("Abdest nasıl alınır? Sıralı anlatım","Besmele ve niyetle başlanır. Eller bileklere kadar üç kez yıkanır; ağız üç kez çalkalanır; buruna üç kez su verilip temizlenir. Yüz saç bitiminden çene altına ve iki kulak arası yıkanır. Önce sağ, sonra sol kol dirseklerle birlikte üçer kez yıkanır. Başın en az dörtte biri mesh edilir; kulaklar mesh edilir. Önce sağ, sonra sol ayak topuklarla birlikte üçer kez yıkanır. Parmak araları ihmal edilmez. Sıra ve tekrar sayıları sünnet uygulamalarıyla birlikte öğretilir.","Mâide 5:6; Hanefî ilmihal kaynakları"),
