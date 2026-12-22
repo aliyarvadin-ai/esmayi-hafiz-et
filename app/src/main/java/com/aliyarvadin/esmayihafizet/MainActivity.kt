@@ -55,7 +55,12 @@ private val courses=listOf(
   l("Hadis ve sünnet nedir?","Hadis, Hz. Peygamber’e nispet edilen söz, fiil, takrir ve özelliklerdir. Sünnet onun dinî rehberliğini ve örnek yaşayışını ifade eder. Rivayetler sened ve metin yönünden incelenir.","Hadis usulü"),
   l("Niyet hadisi","“Ameller niyetlere göredir.” Bu hadis, ibadet ve davranışların değerinde niyetin belirleyici olduğunu öğretir. İhlas, işi Allah rızası için yapmaya yönelmektir.","Buhârî, Bed’ü’l-vahy 1; Müslim, İmâre 155"),
   l("Merhamet ve kolaylık","Peygamberî öğretide insanlara kolaylaştırıcı ve merhametli davranmak teşvik edilir. Kolaylaştırmak, dinin açık hükümlerini yok saymak değil, doğruyu güzel üslupla anlatmaktır.","Buhârî, İlim 11; Müslim, Cihâd 6"),
-  l("Hadis dereceleri","Hadis usulünde sahih, hasen ve zayıf gibi terimler kullanılır. Rivayetin derecesi ravilerin güvenilirliği, senedin devamlılığı ve metin incelemesi gibi ölçütlerle değerlendirilir.","İbnü’s-Salâh, Ulûmü’l-hadîs")
+  l("Hadis dereceleri","Hadis usulünde sahih, hasen ve zayıf gibi terimler kullanılır. Rivayetin derecesi ravilerin güvenilirliği, senedin devamlılığı ve metin incelemesi gibi ölçütlerle değerlendirilir.","İbnü’s-Salâh, Ulûmü’l-hadîs"),
+  l("Sened ve metin","Sened, rivayeti nakleden râvî zinciridir; metin ise rivayetin sözlü içeriğidir. Hadis tenkidinde ikisi birlikte incelenir.","Hadis usulü kaynakları"),
+  l("Mütevatir ve âhâd","Mütevatir haber, yalan üzerinde birleşmeleri aklen mümkün görülmeyen çok sayıda râvî tarafından aktarılan haberdir. Âhâd haber bu yaygınlık derecesine ulaşmayan rivayetler için kullanılır.","Hadis usulü kaynakları"),
+  l("Kütüb-i Sitte","Kütüb-i Sitte, Sünnî gelenekte öne çıkan altı hadis kitabı için kullanılan addır. Buhârî ve Müslim’in Sahih’leri bu külliyatın en bilinen iki eseridir.","Hadis literatürü"),
+  l("Râvî güvenilirliği","Râvîlerin doğruluğu, hafızası ve rivayet ehliyeti cerh ve ta‘dîl ilmiyle değerlendirilir. Bir hadisin sıhhati tek bir ölçüte indirgenmez.","Cerh ve ta‘dîl literatürü"),
+  l("Hadisle amel ve bağlam","Bir rivayeti anlamada konu bütünlüğü, diğer rivayetler, Kur’an’la ilişkisi, sıhhat derecesi ve fıkıh yorumları birlikte ele alınır.","Hadis şerhleri ve fıkıh usulü")
  )),
  Course("✨","Esmaül Hüsna","Allah’ın güzel isimleri ve anlamları",listOf(
   l("Er-Rahmân","Rahmeti bütün varlıkları kuşatan anlamındadır. Bu ismi tanımak, Allah’ın rahmetinden ümit kesmemeyi ve insanlara, hayvanlara merhametle davranmayı hatırlatır.","Fâtiha 1:3; Haşr 59:22"),
@@ -71,7 +76,13 @@ private val courses=listOf(
   l("Şâfiî mezhebi","İmam Muhammed b. İdrîs eş-Şâfiî’nin içtihat yöntemi etrafında gelişmiştir. İmam Şâfiî fıkıh usulünün sistemleşmesine önemli katkı sağlamıştır.","Şâfiî, el-Ümm; er-Risâle"),
   l("Mâlikî mezhebi","İmam Mâlik’in ilmî mirasına dayanır. Medine ehlinin uygulamasına verdiği önemle tanınır.","Mâlik, el-Muvatta; Sahnûn, el-Müdevvene"),
   l("Hanbelî mezhebi","İmam Ahmed b. Hanbel’in hadis ve fıkıh birikimi etrafında şekillenmiştir. Rivayetlere ve naslara bağlılık mezhebin belirgin özelliklerindendir.","İbn Kudâme, el-Muğnî"),
-  l("Mezhep farklılıkları","Mezhepler birçok amelî meselenin delillerini yorumlama ve hüküm çıkarma yöntemlerinde farklılaşır. Bir görüş aktarılırken hangi mezhebe ait olduğu belirtilmelidir. Kişisel meselelerde ehil uzmana danışılmalıdır.","Dört mezhebin temel fıkıh kaynakları")
+  l("Mezhep farklılıkları","Mezhepler birçok amelî meselenin delillerini yorumlama ve hüküm çıkarma yöntemlerinde farklılaşır. Bir görüş aktarılırken hangi mezhebe ait olduğu belirtilmelidir. Kişisel meselelerde ehil uzmana danışılmalıdır.","Dört mezhebin temel fıkıh kaynakları",
+  l("Fıkhın temel delilleri","Kur’an ve sünnet temel naklî delillerdir. İcmâ ve kıyas da klasik Sünnî fıkıh usulünde önemli deliller arasında değerlendirilir; ayrıntılı kullanım yöntemleri mezheplere göre ele alınır.","Fıkıh usulü eserleri"),
+  l("İçtihat ve taklit","İçtihat, ehil âlimin şer‘î delillerden hüküm çıkarma çabasıdır. Taklit ise kişinin delilleri kendisi değerlendiremeyip ehil bir müctehidin görüşüyle amel etmesidir.","Fıkıh usulü eserleri"),
+  l("Abdestte mezhep yaklaşımları","Abdestin farzları ve bazı bozucu durumlar mezhepler arasında farklı tasnif edilebilir. Öğrenci, kendi mezhebinin muteber ilmihalinden adım adım öğrenmelidir.","Dört mezhebin abdest bahisleri"),
+  l("Namazda mezhep farklılıkları","Namazın bazı uygulama ayrıntılarında mezheplerin delil değerlendirmesine bağlı farklılıklar bulunur. Bu farklılıklar ibadetin temel amacını ortadan kaldırmaz.","Dört mezhebin salât bahisleri"),
+  l("Oruçta mazeret hükümleri","Hastalık, yolculuk, gebelik ve benzeri mazeretlerin oruca etkisi şartlara göre değerlendirilir. Kaza, fidye ve ruhsat hükümleri kişisel duruma ve mezhebe göre öğrenilmelidir.","Dört mezhebin savm bahisleri"),
+  l("Fetva ve soru sorma adabı","Fetva, dinî bir mesele hakkında ehil merciin açıklamasıdır. Soru sorarken olayın şartları eksiksiz anlatılmalı; farklı mezheplerin hükümleri birbirine karıştırılmamalıdır.","Fetva usulü ve ilmihal kaynakları")
  )),
  Course("🕌","İbadet Rehberi","Abdest, gusül, namaz, oruç, zekât, hac",listOf(
   l("Abdest","Abdest, belirli organların usulüne uygun yıkanması ve mesh edilmesiyle yapılan hükmî temizliktir. Namaz gibi ibadetler için şarttır. Ayrıntılı hükümler mezheplere göre incelenir.","Mâide 5:6"),
